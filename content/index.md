@@ -71,7 +71,7 @@ tags:
   <li><span class="step">8</span><a href="./主題/Kubernetes"><strong>Kubernetes</strong><span>11/22～12/19｜容器觀念、K8s 架構、containerd、kubeadm 裝叢集、Pod、Deployment 與調度、Service、ConfigMap／Secret、WordPress 實作</span></a></li>
   <li><span class="step">9</span><a href="./主題/Kali-Linux"><strong>Kali Linux（資訊安全實務）</strong><span>11/30～12/4｜資安觀念、Kali 安裝、資訊蒐集、Scapy 封包、網路攻擊、後門與漏洞、中間人、密碼破解、弱點掃描、個人防護</span></a></li>
   <li><span class="step">10</span><a href="./主題/DevSecOps"><strong>DevOps</strong><span>12/14 起｜DevSecOps 架構、CI／CD、Git 與 GitHub 實作、Docker 容器應用封裝、GitHub Actions 自動化、Prometheus 監控</span></a></li>
-  <li class="todo"><span class="step">11</span><a href="./主題/AWS"><strong>Amazon AWS <em class="badge">待補</em></strong><span>12/18 起</span></a></li>
+  <li><span class="step">11</span><a href="./主題/AWS"><strong>Amazon AWS</strong><span>12/18 起｜企業新事業部上雲：專案與預算、S3、VPC、EC2、CloudWatch 監控、CloudTrail 事件調查</span></a></li>
   <li class="todo"><span class="step">12</span><a href="./主題/企業雲端應用專題"><strong>企業雲端應用專題 <em class="badge">待補</em></strong><span>12/21～1/21</span></a></li>
   <li class="todo"><span class="step">13</span><a href="./主題/GCP-CloudOps"><strong>GCP CloudOps <em class="badge">待補</em></strong><span>1/6～1/13</span></a></li>
 </ol>
@@ -129,6 +129,11 @@ tags:
     <strong>VMware 虛擬化</strong>
     <span>五篇課程筆記，從虛擬化概念、ESXi／vCenter 部署，到 vSphere 的虛擬網路與儲存。</span>
   </a>
+  <a class="card" href="./主題/AWS">
+    <span class="card-icon">☁️</span>
+    <strong>Amazon AWS</strong>
+    <span>把一個網站搬上 AWS：S3、VPC、EC2、CloudWatch 監控和 CloudTrail 事件調查，附觀念總整理。</span>
+  </a>
 </div>
 
 ## 課程筆記（依上課順序）
@@ -142,6 +147,7 @@ tags:
 - [[Kubernetes/01 從虛擬機到容器|Kubernetes 課程筆記（共八篇）]]
 - [[VMware/01 虛擬化與 vSphere 概論|VMware 虛擬化課程筆記（共五篇）]]
 - [[Kali Linux/01 資安入門、Kali 安裝與資訊蒐集|Kali Linux 課程筆記（共四篇）]]
+- [[AWS/03 今日觀念總整理 S3 VPC EC2 與監控|Amazon AWS 課程筆記（共三篇）]]
 - [[05 Git 發布補充說明|Git 發布補充說明]]
 - [[網工班學習歷程|開始寫學習歷程]]
 
@@ -159,6 +165,7 @@ tags:
   <a href="./tags/VMware">#VMware</a>
   <a href="./tags/Shell">#Shell</a>
   <a href="./tags/監控">#監控</a>
+  <a href="./tags/AWS">#AWS</a>
   <a href="./tags/防火牆">#防火牆</a>
 </div>
 
