@@ -56,6 +56,9 @@ tags:
   </div>
 </div>
 
+> [!tip] 一張圖看懂第 4、5 站
+> 寫程式 → Git → GitHub → CI／CD → AWS → 監控，怎麼串成一條線：[[AWS/04 課程全貌 從寫程式到 AWS 上線|課程全貌：從寫程式到 AWS 上線]]
+
 ## 學習路線
 
 依上課時間由上往下排列，日期依課表推估。標「待補」的課程還沒整理筆記。
@@ -147,7 +150,7 @@ tags:
 - [[Kubernetes/01 從虛擬機到容器|Kubernetes 課程筆記（共八篇）]]
 - [[VMware/01 虛擬化與 vSphere 概論|VMware 虛擬化課程筆記（共五篇）]]
 - [[Kali Linux/01 資安入門、Kali 安裝與資訊蒐集|Kali Linux 課程筆記（共四篇）]]
-- [[AWS/03 今日觀念總整理 S3 VPC EC2 與監控|Amazon AWS 課程筆記（共三篇）]]
+- [[AWS/03 今日觀念總整理 S3 VPC EC2 與監控|Amazon AWS 課程筆記（共四篇）]]
 - [[05 Git 發布補充說明|Git 發布補充說明]]
 - [[網工班學習歷程|開始寫學習歷程]]
 

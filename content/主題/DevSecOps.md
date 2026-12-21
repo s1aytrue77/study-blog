@@ -26,6 +26,7 @@ tags:
 - [[11 今日複習 手動封裝到自動化|今日複習：從手動封裝到自動化 CI／CD（12／17）]]
 - [[12 自己寫 Dockerfile 打造網站服務|自己打造網站服務：Dockerfile 與 compose]]
 - [[13 Prometheus 服務監控|Prometheus 服務監控：網站掛了、流量暴增，自己先知道]]
+- [[AWS/04 課程全貌 從寫程式到 AWS 上線|課程全貌：從寫程式到 AWS 上線（DevOps＋AWS 總整理）]]
 
 ## 待寫
 
