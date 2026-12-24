@@ -27,6 +27,7 @@ tags:
 - [[12 自己寫 Dockerfile 打造網站服務|自己打造網站服務：Dockerfile 與 compose]]
 - [[13 Prometheus 服務監控|Prometheus 服務監控：網站掛了、流量暴增，自己先知道]]
 - [[AWS/04 課程全貌 從寫程式到 AWS 上線|課程全貌：從寫程式到 AWS 上線（DevOps＋AWS 總整理）]]
+- [[AWS/05 課程回顧 從 Git 協作到上雲監控|課程回顧（12／24）：從 Git 協作到上雲與監控]]
 
 ## 待寫
 
