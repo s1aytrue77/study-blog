@@ -53,6 +53,7 @@ tags:
     <span class="stage-goal">搬上雲端，做出作品</span>
     <a href="./主題/AWS">Amazon AWS</a>
     <a href="./學習手冊/01-AWS-圖解學習手冊">AWS 學習手冊</a>
+    <a href="./學習手冊/03-雲端課程複習筆記">雲端課程複習筆記</a>
     <a href="./主題/企業雲端應用專題">企業雲端應用專題</a>
     <a href="./主題/GCP-CloudOps">GCP CloudOps</a>
   </div>
@@ -142,7 +143,7 @@ tags:
   <a class="card" href="./學習手冊/">
     <span class="card-icon">📘</span>
     <strong>學習手冊</strong>
-    <span>兩份圖解手冊，講清楚「為什麼」：AWS 的網路、主機與權限，DevSecOps 從 git push 到監控告警。</span>
+    <span>兩份圖解手冊講清楚「為什麼」（AWS、DevSecOps），一份複習筆記用來查指令、流程和常見錯誤。</span>
   </a>
 </div>
 
@@ -160,6 +161,7 @@ tags:
 - [[AWS/03 今日觀念總整理 S3 VPC EC2 與監控|Amazon AWS 課程筆記（共六篇）]]
 - [[學習手冊/01 AWS 圖解學習手冊|AWS 圖解學習手冊]]
 - [[學習手冊/02 DevSecOps 圖解學習手冊|DevSecOps 圖解學習手冊]]
+- [[學習手冊/03 雲端課程複習筆記|雲端課程複習筆記]]
 - [[05 Git 發布補充說明|Git 發布補充說明]]
 - [[網工班學習歷程|開始寫學習歷程]]
 

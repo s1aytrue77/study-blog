@@ -32,6 +32,7 @@ tags:
 ## 學習手冊
 
 - [[學習手冊/02 DevSecOps 圖解學習手冊|DevSecOps 圖解學習手冊]]：12 張圖把上面的筆記串成一條線，講清楚 Git、CI／CD、Docker、compose、監控為什麼需要，附閱讀順序和排錯表
+- [[學習手冊/03 雲端課程複習筆記|雲端課程複習筆記]]：第 1～5 份是 Git、Docker、compose、Prometheus 和 Trivy 資安掃描的指令、流程與排錯表
 
 ## 待寫
 
