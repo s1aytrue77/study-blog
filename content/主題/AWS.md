@@ -22,6 +22,10 @@ tags:
 5. [[AWS/05 課程回顧 從 Git 協作到上雲監控|課程回顧（12／24）：從 Git 協作到上雲與監控]]：12/24 白板，主線五步、上雲四件事、監控三件事
 6. [[AWS/06 CloudFormation 用範本管理 AWS 基礎設施|CloudFormation 入門：用一份範本管理 AWS 基礎設施]]：範本與堆疊、Change Set、Drift、cfn-lint、IAM Role＋EC2、IaC 產生器、清理順序
 
+## 學習手冊
+
+- [[學習手冊/01 AWS 圖解學習手冊|AWS 圖解學習手冊]]：16 張圖講清楚網路、EC2、S3 與 IAM、監控、CloudFormation 為什麼要這樣設計，附兩次實作對照、刪除順序和排錯地圖
+
 ## 待寫
 
 - IAM 使用者、群組與政策（更深入）

@@ -51,6 +51,7 @@ tags:
     <strong>雲端與專題</strong>
     <span class="stage-goal">搬上雲端，做出作品</span>
     <a href="./主題/AWS">Amazon AWS</a>
+    <a href="./學習手冊/01-AWS-圖解學習手冊">AWS 學習手冊</a>
     <a href="./主題/企業雲端應用專題">企業雲端應用專題</a>
     <a href="./主題/GCP-CloudOps">GCP CloudOps</a>
   </div>
@@ -137,6 +138,11 @@ tags:
     <strong>Amazon AWS</strong>
     <span>把一個網站搬上 AWS：S3、VPC、EC2、CloudWatch 監控和 CloudTrail 事件調查，附觀念總整理。</span>
   </a>
+  <a class="card" href="./學習手冊/01-AWS-圖解學習手冊">
+    <span class="card-icon">📘</span>
+    <strong>學習手冊</strong>
+    <span>用圖解講清楚「為什麼」：AWS 的網路、主機、權限、監控與 CloudFormation，附排錯地圖。</span>
+  </a>
 </div>
 
 ## 課程筆記（依上課順序）
@@ -151,6 +157,7 @@ tags:
 - [[VMware/01 虛擬化與 vSphere 概論|VMware 虛擬化課程筆記（共五篇）]]
 - [[Kali Linux/01 資安入門、Kali 安裝與資訊蒐集|Kali Linux 課程筆記（共四篇）]]
 - [[AWS/03 今日觀念總整理 S3 VPC EC2 與監控|Amazon AWS 課程筆記（共六篇）]]
+- [[學習手冊/01 AWS 圖解學習手冊|AWS 圖解學習手冊]]
 - [[05 Git 發布補充說明|Git 發布補充說明]]
 - [[網工班學習歷程|開始寫學習歷程]]
 
