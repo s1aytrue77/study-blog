@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2aa3a3"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d9534f"/></marker>
+  </defs>
+  <rect width="1000" height="400" rx="16" fill="#ffffff"/>
+  <text x="30" y="42" font-size="22" font-weight="700" fill="#045876">CloudFormation 工作流：從需求到上線</text>
+
+  <text x="30" y="88" font-size="14" font-weight="700" fill="#2aa3a3">寫範本</text>
+  <g font-size="13" text-anchor="middle">
+    <rect x="30" y="100" width="200" height="90" rx="12" fill="#eef8f8" stroke="#2aa3a3" stroke-width="2"/>
+    <text x="130" y="128" font-size="12" fill="#58767d">01</text>
+    <text x="130" y="152" font-size="18" font-weight="700" fill="#0f2a31">業務定稿</text>
+    <text x="130" y="175" fill="#58767d">確認要建哪些資源</text>
+
+    <rect x="270" y="100" width="200" height="90" rx="12" fill="#eef8f8" stroke="#2aa3a3" stroke-width="2"/>
+    <text x="370" y="128" font-size="12" fill="#58767d">02</text>
+    <text x="370" y="152" font-size="18" font-weight="700" fill="#0f2a31">Template studio</text>
+    <text x="370" y="175" fill="#58767d">把範本畫成架構圖確認</text>
+
+    <rect x="510" y="100" width="200" height="90" rx="12" fill="#eef8f8" stroke="#2aa3a3" stroke-width="2"/>
+    <text x="610" y="128" font-size="12" fill="#58767d">03</text>
+    <text x="610" y="152" font-size="18" font-weight="700" fill="#0f2a31">AI 協助寫 YAML</text>
+    <text x="610" y="175" fill="#58767d">加快寫出規格書</text>
+
+    <rect x="750" y="100" width="200" height="90" rx="12" fill="#fff8e6" stroke="#d2b662" stroke-width="2"/>
+    <text x="850" y="128" font-size="12" fill="#58767d">04</text>
+    <text x="850" y="152" font-size="18" font-weight="700" fill="#0f2a31">cfn-lint</text>
+    <text x="850" y="175" fill="#58767d">送出前抓拼字、參照錯</text>
+  </g>
+  <g stroke="#2aa3a3" stroke-width="2.5" marker-end="url(#a)">
+    <line x1="232" y1="145" x2="266" y2="145"/>
+    <line x1="472" y1="145" x2="506" y2="145"/>
+    <line x1="712" y1="145" x2="746" y2="145"/>
+    <path d="M850,192 L850,222 L370,222 L370,252" fill="none"/>
+  </g>
+
+  <text x="30" y="250" font-size="14" font-weight="700" fill="#045876">上線與維護</text>
+  <g font-size="13" text-anchor="middle">
+    <rect x="270" y="262" width="200" height="90" rx="12" fill="#fff8e6" stroke="#d2b662" stroke-width="2"/>
+    <text x="370" y="290" font-size="12" fill="#58767d">05</text>
+    <text x="370" y="314" font-size="18" font-weight="700" fill="#0f2a31">Change Set</text>
+    <text x="370" y="337" fill="#58767d">先預覽，確認不會重建</text>
+
+    <rect x="510" y="262" width="200" height="90" rx="12" fill="#045876"/>
+    <text x="610" y="290" font-size="12" fill="#b9e6e4">06</text>
+    <text x="610" y="314" font-size="18" font-weight="700" fill="#ffffff">部署上線</text>
+    <text x="610" y="337" fill="#b9e6e4">每次建出來都一樣</text>
+
+    <rect x="750" y="262" width="200" height="90" rx="12" fill="#fde7e5" stroke="#d9534f" stroke-width="2"/>
+    <text x="850" y="290" font-size="12" fill="#58767d">07</text>
+    <text x="850" y="314" font-size="18" font-weight="700" fill="#0f2a31">Drift 偵測</text>
+    <text x="850" y="337" fill="#58767d">抓出有人手動偷改</text>
+  </g>
+  <g stroke="#2aa3a3" stroke-width="2.5" marker-end="url(#a)">
+    <line x1="472" y1="307" x2="506" y2="307"/>
+    <line x1="712" y1="307" x2="746" y2="307"/>
+  </g>
+  <path d="M850,354 L850,382 L130,382 L130,200" fill="none" stroke="#d9534f" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#r)"/>
+  <text x="140" y="372" font-size="13" fill="#d9534f">發現不一致：改範本，再走一次 Change Set</text>
+</svg>

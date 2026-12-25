@@ -20,6 +20,7 @@ tags:
 3. [[AWS/03 今日觀念總整理 S3 VPC EC2 與監控|今日觀念總整理：S3、VPC、EC2 與監控（12／21）]]：白板觀念整理、易混淆對照表、選擇題驗收
 4. [[AWS/04 課程全貌 從寫程式到 AWS 上線|課程全貌：從寫程式到 AWS 上線]]：DevOps＋AWS 整面白板總整理
 5. [[AWS/05 課程回顧 從 Git 協作到上雲監控|課程回顧（12／24）：從 Git 協作到上雲與監控]]：12/24 白板，主線五步、上雲四件事、監控三件事
+6. [[AWS/06 CloudFormation 用範本管理 AWS 基礎設施|CloudFormation 入門：用一份範本管理 AWS 基礎設施]]：範本與堆疊、Change Set、Drift、cfn-lint、IAM Role＋EC2、IaC 產生器、清理順序
 
 ## 待寫
 
