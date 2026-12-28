@@ -44,7 +44,7 @@ tags:
     <strong>容器與自動化</strong>
     <span class="stage-goal">打包、自動上線、監控</span>
     <a href="./主題/Kubernetes">Kubernetes</a>
-    <a href="./主題/DevSecOps">Docker、CI／CD、監控</a>
+    <a href="./主題/DevSecOps">Docker、CI／CD、監控、資安掃描</a>
     <a href="./學習手冊/02-DevSecOps-圖解學習手冊">DevSecOps 學習手冊</a>
   </div>
   <div class="stage todo">
@@ -76,7 +76,7 @@ tags:
   <li><span class="step">7</span><a href="./主題/資安網路技術"><strong>資安網路技術</strong><span>11/17～11/20、12/7～12/11｜Cisco IOS、交換器、VLAN 與 Trunk、靜態路由、RIP／OSPF、ACL、NAT、IPSec VPN</span></a></li>
   <li><span class="step">8</span><a href="./主題/Kubernetes"><strong>Kubernetes</strong><span>11/22～12/19｜容器觀念、K8s 架構、containerd、kubeadm 裝叢集、Pod、Deployment 與調度、Service、ConfigMap／Secret、WordPress 實作</span></a></li>
   <li><span class="step">9</span><a href="./主題/Kali-Linux"><strong>Kali Linux（資訊安全實務）</strong><span>11/30～12/4｜資安觀念、Kali 安裝、資訊蒐集、Scapy 封包、網路攻擊、後門與漏洞、中間人、密碼破解、弱點掃描、個人防護</span></a></li>
-  <li><span class="step">10</span><a href="./主題/DevSecOps"><strong>DevOps</strong><span>12/14 起｜DevSecOps 架構、CI／CD、Git 與 GitHub 實作、Docker 容器應用封裝、GitHub Actions 自動化、Prometheus 監控</span></a></li>
+  <li><span class="step">10</span><a href="./主題/DevSecOps"><strong>DevOps</strong><span>12/14 起｜DevSecOps 架構、CI／CD、Git 與 GitHub 實作、Docker 容器應用封裝、GitHub Actions 自動化、Prometheus 監控、Trivy 資安掃描</span></a></li>
   <li><span class="step">11</span><a href="./主題/AWS"><strong>Amazon AWS</strong><span>12/18 起｜企業新事業部上雲：專案與預算、S3、VPC、EC2、CloudWatch 監控、CloudTrail 事件調查</span></a></li>
   <li class="todo"><span class="step">12</span><a href="./主題/企業雲端應用專題"><strong>企業雲端應用專題 <em class="badge">待補</em></strong><span>12/21～1/21</span></a></li>
   <li class="todo"><span class="step">13</span><a href="./主題/GCP-CloudOps"><strong>GCP CloudOps <em class="badge">待補</em></strong><span>1/6～1/13</span></a></li>
@@ -123,7 +123,7 @@ tags:
   <a class="card" href="./主題/DevSecOps">
     <span class="card-icon">🔐</span>
     <strong>DevSecOps</strong>
-    <span>DevSecOps 架構、CI／CD、Git 實作、Docker 容器、GitHub Actions 自動化與 Prometheus 監控告警。</span>
+    <span>DevSecOps 架構、CI／CD、Git 實作、Docker 容器、GitHub Actions 自動化、Prometheus 監控告警與 Trivy 資安掃描。</span>
   </a>
   <a class="card" href="./主題/資安網路技術">
     <span class="card-icon">🛡️</span>
