@@ -124,13 +124,13 @@ flowchart LR
   A["nginx:1.24-alpine<br/>共 66 個<br/>CRITICAL 2、HIGH 11"] -->|"換新的基底"| B["nginx:1.30.9-alpine<br/>共 19 個<br/>CRITICAL 0、HIGH 9"] -->|"apk upgrade"| C["0 個"]
 ```
 
-> 66 和 19 是課程講義的實測數字，最後的 0 是我自己的報告。漏洞資料庫每天更新，不同天掃，中間的數字會不一樣。
+> 這是我 12/28 自己掃到的數字：第一次共 66 個，只看 HIGH、CRITICAL 剩 13 個；換基底後剩 19 個；更新套件後歸零。漏洞資料庫每天更新，不同天掃，數字會不一樣。
 
-1. **找來源**：表上全是 Alpine 的系統套件，不是我們寫的網站。問題出在 Dockerfile 第二段的 `FROM`，它把舊版 Alpine 一起鎖住了。
+1. **找來源**：掃描標題是 alpine 3.17.7，表上全是 Alpine 的系統套件，不是我們寫的網站。問題出在 Dockerfile 第二段的 `FROM`，它把舊版 Alpine 一起鎖住了。
 2. **換基底**：改成 `nginx:1.30.9-alpine`。寫固定版號，不寫 `nginx:alpine`，每次建置的結果才會一樣。
-3. **查依據**：點表格裡的連結看漏洞說明，再到 [Alpine 安全追蹤網站](https://security.alpinelinux.org) 對照修補版本。這樣才能回答「你怎麼確定修好了」。
+3. **查依據**：點表格裡的連結看漏洞說明（我查的是 `CVE-2026-124747`，BusyBox 的越界寫入），再到 [Alpine 安全追蹤網站](https://security.alpinelinux.org) 對照修補版本。這樣才能回答「你怎麼確定修好了」。
 4. **自己補**：剩下的漏洞 Alpine 已經修好，只是 nginx 官方映像檔還沒重建。不用等，加 `RUN apk upgrade --no-cache` 自己更新。`--no-cache` 是不把套件索引留在映像檔裡，體積比較小。
-5. **確認沒改壞**：`docker compose up -d` 後打開 8080 看首頁，再看 `/healthz` 有沒有回 `ok`。
+5. **確認沒改壞**：`docker compose up -d` 後打開 8080 看首頁，再看 `/healthz`，我這裡回傳 `ok`。
 
 每次改完 Dockerfile 都要**先重建再掃**，不然掃到的還是舊的映像檔。
 
@@ -140,7 +140,7 @@ flowchart LR
 trivy fs .
 ```
 
-套件漏洞是 0，但 `.env` 裡有一組金鑰，被列為 CRITICAL（課程放的假金鑰）。處理方式：
+套件漏洞是 0，但 `.env` 裡有一組 `STRIPE_SECRET_KEY` 被抓出來，列為 CRITICAL（課程放的假金鑰）。處理方式：
 
 ```bash
 rm .env
@@ -157,7 +157,7 @@ trivy fs .               # 再掃一次，確認歸零
 trivy config web/
 ```
 
-套件沒有漏洞，不代表 Dockerfile 的寫法就安全。一開始會抓到兩條規則：
+套件沒有漏洞，不代表 Dockerfile 的寫法就安全。27 項檢查裡有 2 項失敗：
 
 | 規則 | 嚴重度 | 問題 | 處理 |
 | --- | --- | --- | --- |
@@ -172,7 +172,7 @@ trivy config web/
 HEALTHCHECK CMD wget -qO- http://127.0.0.1/healthz || exit 1
 ```
 
-重建、啟動後看 `docker compose ps`，出現 `(healthy)` 就成功。沒有另外設定間隔時，Docker 預設每 30 秒檢查一次，所以剛啟動要等一下。
+重建、啟動後看 `docker compose ps`，出現 `(healthy)` 就成功，我的容器有變成 healthy。沒有另外設定間隔時，Docker 預設每 30 秒檢查一次，所以剛啟動要等一下。
 
 ### 暫緩：寫進 .trivyignore
 
