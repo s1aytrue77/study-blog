@@ -1,0 +1,42 @@
+<svg viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans TC','Microsoft JhengHei','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker><marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker></defs>
+<rect width="1000" height="560" rx="12" fill="#ffffff"/>
+<text x="24" y="38" font-size="20" font-weight="700" fill="#1e293b">課程系統架構：一座資料庫，和圍著它的服務（重畫）</text>
+<rect x="200" y="70" width="776" height="466" rx="14" fill="#f8fafc" stroke="#0f4c5c" stroke-width="2"/><text x="218" y="96" font-size="15" text-anchor="start" font-weight="700" fill="#0f4c5c">Codespace 雲端開發環境</text>
+<rect x="218" y="112" width="740" height="296" rx="12" fill="#ffffff" stroke="#14b8a6" stroke-width="1.5" stroke-dasharray="7 5"/><text x="234" y="136" font-size="13" text-anchor="start" font-weight="400" fill="#0f766e">同一組 compose 服務，用服務名稱互相連線</text>
+<rect x="24" y="205" width="130" height="80" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="89.0" y="241.0" text-anchor="middle" font-size="17" font-weight="700" fill="#b91c1c">應用程式</text>
+<text x="89.0" y="262.0" text-anchor="middle" font-size="13" fill="#475569">開發團隊負責</text>
+<rect x="242" y="152" width="190" height="72" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="337.0" y="184.0" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3a8a">cxcxc-pgadmin</text>
+<text x="337.0" y="205.0" text-anchor="middle" font-size="13" fill="#475569">操作畫面 · 8080</text>
+<rect x="242" y="316" width="190" height="72" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="337.0" y="348.0" text-anchor="middle" font-size="16" font-weight="700" fill="#9a3412">另一座資料庫</text>
+<text x="337.0" y="369.0" text-anchor="middle" font-size="13" fill="#475569">演練還原，做完就刪</text>
+<rect x="490" y="205" width="200" height="90" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+<text x="590.0" y="246.0" text-anchor="middle" font-size="19" font-weight="700" fill="#1e3a8a">cxcxc-db</text>
+<text x="590.0" y="267.0" text-anchor="middle" font-size="13" fill="#475569">PostgreSQL 18.7 · 5432</text>
+<rect x="748" y="152" width="190" height="72" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+<text x="843.0" y="184.0" text-anchor="middle" font-size="15" font-weight="700" fill="#065f46">cxcxc-db-exporter</text>
+<text x="843.0" y="205.0" text-anchor="middle" font-size="13" fill="#475569">把狀態轉成數字 · 9187</text>
+<rect x="748" y="316" width="190" height="72" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+<text x="843.0" y="348.0" text-anchor="middle" font-size="15" font-weight="700" fill="#065f46">cxcxc-prometheus</text>
+<text x="843.0" y="369.0" text-anchor="middle" font-size="13" fill="#475569">定時抓取與告警 · 9090</text>
+<rect x="242" y="440" width="190" height="72" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+<text x="337.0" y="472.0" text-anchor="middle" font-size="17" font-weight="700" fill="#1e293b">.env</text>
+<text x="337.0" y="493.0" text-anchor="middle" font-size="13" fill="#475569">放密碼，不進 Git</text>
+<rect x="490" y="440" width="200" height="72" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+<text x="590.0" y="472.0" text-anchor="middle" font-size="17" font-weight="700" fill="#1e293b">db-data</text>
+<text x="590.0" y="493.0" text-anchor="middle" font-size="13" fill="#475569">資料卷，在容器外面</text>
+<path d="M154,250 H486" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#r)"/>
+<text x="166" y="270" font-size="12" text-anchor="start" font-weight="400" fill="#b91c1c">正式上線時</text>
+<path d="M432,190 L486,215" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
+<path d="M748,190 L694,215" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#g)"/>
+<path d="M843,316 V228" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#g)"/>
+<path d="M432,470 L520,299" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#k)"/>
+<path d="M590,295 V436" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#k)"/>
+<text x="600" y="430" font-size="13" text-anchor="start" font-weight="400" fill=""></text>
+<text x="602" y="350" font-size="13" text-anchor="start" font-weight="400" fill="#475569">資料寫到這裡</text>
+<path d="M490,285 L436,335" fill="none" stroke="#ea580c" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#o)"/>
+<text x="440" y="372" font-size="12" text-anchor="start" font-weight="400" fill="#9a3412">備份檔</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg viewBox="0 0 1000 640" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans TC','Microsoft JhengHei','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker><marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker></defs>
+<rect width="1000" height="640" rx="12" fill="#ffffff"/>
+<text x="24" y="38" font-size="20" font-weight="700" fill="#1e293b">資料庫維運八個重點（12／28 總複習板書重畫）</text>
+<rect x="24" y="70" width="130" height="56" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="89.0" y="94.0" text-anchor="middle" font-size="17" font-weight="700" fill="#1e3a8a">AP</text>
+<text x="89.0" y="115.0" text-anchor="middle" font-size="13" fill="#475569">EC2</text>
+<path d="M230,76 v44 a55.0,12 0 0 0 110,0 v-44" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><ellipse cx="285.0" cy="76" rx="55.0" ry="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="285" y="110" font-size="17" text-anchor="middle" font-weight="700" fill="#1e3a8a">RDS</text>
+<path d="M154,98 H226" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
+<text x="362" y="94" font-size="13" text-anchor="start" font-weight="400" fill="#475569">上雲後，網站跑在 EC2，資料庫可以換成 RDS。</text>
+<text x="362" y="116" font-size="13" text-anchor="start" font-weight="400" fill="#475569">不管資料庫放哪裡，下面八件事都一樣要顧。</text>
+<rect x="24" y="156" width="468" height="102" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/><text x="58" y="218" font-size="30" text-anchor="middle" font-weight="700" fill="#2563eb">①</text>
+<text x="92" y="190" font-size="18" text-anchor="start" font-weight="700" fill="#1e3a8a">搭建與連線管理</text>
+<text x="92" y="216" font-size="15" text-anchor="start" font-weight="400" fill="#475569">.env 放密碼，加進 .gitignore</text>
+<text x="92" y="238" font-size="15" text-anchor="start" font-weight="400" fill="#475569">和 .dockerignore；depends_on 排順序</text>
+<rect x="508" y="156" width="468" height="102" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/><text x="542" y="218" font-size="30" text-anchor="middle" font-weight="700" fill="#dc2626">②</text>
+<text x="576" y="190" font-size="18" text-anchor="start" font-weight="700" fill="#b91c1c">Docker 的 volume 與 -v</text>
+<text x="576" y="216" font-size="15" text-anchor="start" font-weight="400" fill="#475569">容器可以刪，資料要留在外面</text>
+<rect x="24" y="274" width="468" height="102" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/><text x="58" y="336" font-size="30" text-anchor="middle" font-weight="700" fill="#2563eb">③</text>
+<text x="92" y="308" font-size="18" text-anchor="start" font-weight="700" fill="#1e3a8a">建表，對資料做 CRUD</text>
+<text x="92" y="334" font-size="15" text-anchor="start" font-weight="400" fill="#475569">INSERT、SELECT、UPDATE、DELETE</text>
+<text x="92" y="356" font-size="15" text-anchor="start" font-weight="400" fill="#475569">刪除前先 BEGIN，才能反悔</text>
+<rect x="508" y="274" width="468" height="102" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/><text x="542" y="336" font-size="30" text-anchor="middle" font-weight="700" fill="#dc2626">④</text>
+<text x="576" y="308" font-size="18" text-anchor="start" font-weight="700" fill="#b91c1c">資料太多怎麼辦</text>
+<text x="576" y="334" font-size="15" text-anchor="start" font-weight="400" fill="#475569">建立索引，量效能</text>
+<text x="576" y="356" font-size="15" text-anchor="start" font-weight="400" fill="#475569">再決定怎麼補強</text>
+<rect x="24" y="392" width="468" height="102" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/><text x="58" y="454" font-size="30" text-anchor="middle" font-weight="700" fill="#475569">⑤</text>
+<text x="92" y="426" font-size="18" text-anchor="start" font-weight="700" fill="#1e293b">權限管理</text>
+<text x="92" y="452" font-size="15" text-anchor="start" font-weight="400" fill="#475569">GRANT 只給需要的權限</text>
+<text x="92" y="474" font-size="15" text-anchor="start" font-weight="400" fill="#475569">RDS 還可以用 IAM 驗證登入</text>
+<rect x="508" y="392" width="468" height="102" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/><text x="542" y="454" font-size="30" text-anchor="middle" font-weight="700" fill="#dc2626">⑥</text>
+<text x="576" y="426" font-size="18" text-anchor="start" font-weight="700" fill="#b91c1c">備份</text>
+<text x="576" y="452" font-size="15" text-anchor="start" font-weight="400" fill="#475569">dump：回到備份的那一刻</text>
+<text x="576" y="474" font-size="15" text-anchor="start" font-weight="400" fill="#475569">Point In Time：回到指定時間</text>
+<rect x="24" y="510" width="468" height="102" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/><text x="58" y="572" font-size="30" text-anchor="middle" font-weight="700" fill="#2563eb">⑦</text>
+<text x="92" y="544" font-size="18" text-anchor="start" font-weight="700" fill="#1e3a8a">查詢的效能優化</text>
+<text x="92" y="570" font-size="15" text-anchor="start" font-weight="400" fill="#475569">先找出最占效能的查詢</text>
+<text x="92" y="592" font-size="15" text-anchor="start" font-weight="400" fill="#475569">再用 EXPLAIN ANALYZE 分析語法</text>
+<rect x="508" y="510" width="468" height="102" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/><text x="542" y="572" font-size="30" text-anchor="middle" font-weight="700" fill="#059669">⑧</text>
+<text x="576" y="544" font-size="18" text-anchor="start" font-weight="700" fill="#065f46">資料庫還原</text>
+<text x="576" y="570" font-size="15" text-anchor="start" font-weight="400" fill="#475569">先還原帳號，再還原資料</text>
+<text x="576" y="592" font-size="15" text-anchor="start" font-weight="400" fill="#475569">用戶的再次訪問：原帳號要連得進去</text>
+</svg>
