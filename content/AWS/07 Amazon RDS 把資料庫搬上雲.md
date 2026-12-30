@@ -252,6 +252,45 @@ flowchart LR
 | 「刪除」是灰色的 | 開了刪除保護，先到「修改」關掉、立即套用。正式環境建議一直開著 |
 | 刪除時說現在不能做快照 | 資料庫還在忙。要留快照就等它變成「可用」；確定不留才取消快照 |
 
+## 老師的總複習板書
+
+![[AWS/images/whiteboard-1230-rds-summary.svg|12／30 總複習板書：RDS 六個分支]]
+
+這張是課程最後的總整理，剛好可以對回前面每一節：
+
+| 板書分支 | 重點 | 在哪一節 |
+| --- | --- | --- |
+| 搭建 | 先選資料庫引擎和版本 | 一 |
+| 連線 | 網路結構：VPC、子網路、子網路群組 | 一 |
+| 帳密、權限 | Secrets Manager 拿帳密，或用 Role 走 IAM 登入 | 二、三 |
+| 系統監控 | 四種狀況，用 CloudWatch 和 Database Insights 看 | 四、六 |
+| 資料庫優化 | 索引、讀寫分離 | 四、七 |
+| 系統備份與還原 | 快照和 Point In Time → 還原 → 域名切換 | 五、八 |
+
+**域名切換**就是第五節的改名：端點跟著名稱走，還原的那座換上原本的名稱，網站就不用改連線位址。
+
+### 監控的四種狀況，看哪個指標
+
+| 板書 | 對應的指標 |
+| --- | --- |
+| 大量讀寫 | `CPUUtilization`，再到 Database Insights 找是哪個查詢 |
+| 交易連線佔用 | `DatabaseConnections`；卡住時用 SQL 查是誰擋的 |
+| 硬碟讀寫 | `WriteIOPS`、`ReadIOPS`、`FreeStorageSpace` |
+| 暫存使用率 | `FreeableMemory`、`SwapUsage` |
+
+右欄是我依實作對上去的，板書只寫了左欄。前兩種板書另外標了 **SQL 查詢、DB Insight**，因為光看指標只知道忙，要查到是哪一句 SQL 才改得了。
+
+### 三張小圖
+
+![[AWS/images/whiteboard-1230-rds-sketches.svg|12／30 總複習板書：網路結構、兩條登入的路、讀寫分離]]
+
+- **① 網路結構**：主要資料庫和備援放在**不同的子網路**，一邊的可用區域出事，另一邊還在。
+- **② 兩條登入的路**：上面那條要先拿到密碼；下面那條用主機的角色換短效憑證，主機上沒有密碼可以外流。
+- **③ 讀寫分離**：網站把新評論寫進主要資料庫，看評論改連唯讀副本。
+
+> [!note] 備援和唯讀副本是兩座不同的資料庫
+> 板書把「備」和「唯讀副本」畫在一起，實際上在 RDS 要分開看：Multi-AZ 的**備援**和主要資料庫**同步**，平常不能拿來查；**唯讀副本**是**非同步**複製，可以查，但會慢一點點。要分擔查詢就開唯讀副本，要防當機就開 Multi-AZ，兩個可以一起用。說明文件：[Multi-AZ](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html)、[唯讀副本](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html)。
+
 ## 哪些可以放手，哪些還是自己的事
 
 | 事情 | RDS 做 | 自己顧 |
