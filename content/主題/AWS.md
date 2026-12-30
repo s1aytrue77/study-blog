@@ -21,6 +21,7 @@ tags:
 4. [[AWS/04 課程全貌 從寫程式到 AWS 上線|課程全貌：從寫程式到 AWS 上線]]：DevOps＋AWS 整面白板總整理
 5. [[AWS/05 課程回顧 從 Git 協作到上雲監控|課程回顧（12／24）：從 Git 協作到上雲與監控]]：12/24 白板，主線五步、上雲四件事、監控三件事
 6. [[AWS/06 CloudFormation 用範本管理 AWS 基礎設施|CloudFormation 入門：用一份範本管理 AWS 基礎設施]]：範本與堆疊、Change Set、Drift、cfn-lint、IAM Role＋EC2、IaC 產生器、清理順序
+7. [[AWS/07 Amazon RDS 把資料庫搬上雲|Amazon RDS：把資料庫搬上雲，哪些事可以放手]]：私有子網路與安全群組、Secrets Manager、搬 100 萬筆、IAM 驗證、索引、時間點還原、監控、唯讀複本，附 12/30 板書重畫
 
 相關：[[DevSecOps/15 三人協作看板與上線後的稽核|三人協作看板]]，把映像檔跑在 EC2 上，並比較 CloudTrail 和 AWS Config
 
@@ -32,4 +33,4 @@ tags:
 ## 待寫
 
 - IAM 使用者、群組與政策（更深入）
-- RDS、負載平衡器（ELB）與 Auto Scaling
+- 負載平衡器（ELB）與 Auto Scaling

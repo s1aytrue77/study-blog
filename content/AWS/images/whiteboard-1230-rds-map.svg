@@ -1,0 +1,46 @@
+<svg viewBox="0 0 1000 650" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans TC','Microsoft JhengHei','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker><marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker></defs>
+<rect width="1000" height="650" rx="12" fill="#ffffff"/>
+<text x="24" y="38" font-size="20" font-weight="700" fill="#1e293b">RDS 要管的七件事（12／30 老師板書重畫）</text>
+<path d="M440,297 v76 a60.0,12 0 0 0 120,0 v-76" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/><ellipse cx="500.0" cy="297" rx="60.0" ry="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+<text x="500" y="348" font-size="24" text-anchor="middle" font-weight="700" fill="#b91c1c">RDS</text>
+<rect x="30" y="90" width="300" height="104" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+<text x="180.0" y="138.0" text-anchor="middle" font-size="18" font-weight="700" fill="#1e293b">建立 → 支援底層</text>
+<text x="180.0" y="159.0" text-anchor="middle" font-size="13" fill="#475569">主機、磁碟、安裝交給 RDS</text>
+<path d="M440,335 C385,335 390,142 336,142" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#k)"/>
+<rect x="30" y="225" width="300" height="104" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="180.0" y="273.0" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">連線 → IAM Authentication</text>
+<text x="180.0" y="294.0" text-anchor="middle" font-size="13" fill="#475569">用 IAM 身分連，不存密碼</text>
+<path d="M440,335 C385,335 390,277 336,277" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
+<rect x="30" y="360" width="300" height="104" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="180.0" y="408.0" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">權限 → 雲端上的</text>
+<text x="180.0" y="429.0" text-anchor="middle" font-size="13" fill="#475569">IAM 管誰能連，GRANT 管能做什麼</text>
+<path d="M440,335 C385,335 390,412 336,412" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
+<rect x="30" y="495" width="300" height="104" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+<text x="180.0" y="543.0" text-anchor="middle" font-size="18" font-weight="700" fill="#1e293b">資料操作 → SQL 語句變化</text>
+<text x="180.0" y="564.0" text-anchor="middle" font-size="13" fill="#475569">指令和自己架的一樣</text>
+<path d="M440,335 C385,335 390,547 336,547" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#k)"/>
+<rect x="670" y="90" width="306" height="190" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/><text x="686" y="118" font-size="20" text-anchor="start" font-weight="700" fill="#b91c1c">備份還原</text>
+<text x="686" y="142.0" font-size="15" text-anchor="start" font-weight="700" fill="#b91c1c">高可用</text>
+<text x="686" y="160.0" font-size="13" text-anchor="start" font-weight="400" fill="#475569">另一區有備援（這次沒做）</text>
+<text x="686" y="192.0" font-size="15" text-anchor="start" font-weight="700" fill="#b91c1c">讀寫分離 → 唯讀副本</text>
+<text x="686" y="210.0" font-size="13" text-anchor="start" font-weight="400" fill="#475569">看的人多，開一座專門給人看</text>
+<text x="686" y="242.0" font-size="15" text-anchor="start" font-weight="700" fill="#b91c1c">備份狀態 → 即時性</text>
+<text x="686" y="260.0" font-size="13" text-anchor="start" font-weight="400" fill="#475569">Point In Time，回到指定時間</text>
+<path d="M560,335 C620,335 610,185.0 664,185.0" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#r)"/>
+<rect x="670" y="300" width="306" height="150" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/><text x="686" y="328" font-size="20" text-anchor="start" font-weight="700" fill="#9a3412">優化</text>
+<text x="686" y="352.0" font-size="15" text-anchor="start" font-weight="700" fill="#9a3412">pg → Index</text>
+<text x="686" y="370.0" font-size="13" text-anchor="start" font-weight="400" fill="#475569">索引，這次 11 秒變 1.6 毫秒</text>
+<text x="686" y="388.6666666666667" font-size="15" text-anchor="start" font-weight="700" fill="#9a3412">Option group</text>
+<text x="686" y="406.6666666666667" font-size="13" text-anchor="start" font-weight="400" fill="#475569">加裝引擎的附加功能</text>
+<text x="686" y="425.3333333333333" font-size="15" text-anchor="start" font-weight="700" fill="#9a3412">Parameter group</text>
+<text x="686" y="443.3333333333333" font-size="13" text-anchor="start" font-weight="400" fill="#475569">調整資料庫的設定值</text>
+<path d="M560,335 C620,335 610,375.0 664,375.0" fill="none" stroke="#ea580c" stroke-width="2" marker-end="url(#o)"/>
+<rect x="670" y="470" width="306" height="120" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/><text x="686" y="498" font-size="20" text-anchor="start" font-weight="700" fill="#065f46">效能監控</text>
+<text x="686" y="522.0" font-size="15" text-anchor="start" font-weight="700" fill="#065f46">普羅米修斯 Prometheus</text>
+<text x="686" y="540.0" font-size="13" text-anchor="start" font-weight="400" fill="#475569">自己架監控時用的</text>
+<text x="686" y="562.0" font-size="15" text-anchor="start" font-weight="700" fill="#065f46"></text>
+<text x="686" y="580.0" font-size="13" text-anchor="start" font-weight="400" fill="#475569">RDS 自己也有：Database Insights、監控指標</text>
+<path d="M560,335 C620,335 610,530.0 664,530.0" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#g)"/>
+<text x="500" y="622" font-size="13" text-anchor="middle" font-weight="400" fill="#64748b">顏色較深的大字是板書內容，灰色小字是我依這次實作補上的說明</text>
+</svg>

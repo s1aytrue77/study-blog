@@ -1,0 +1,63 @@
+<svg viewBox="0 0 1190 690" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans TC','Microsoft JhengHei','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker><marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker></defs>
+<rect width="1190" height="690" rx="12" fill="#ffffff"/>
+<text x="24" y="38" font-size="20" font-weight="700" fill="#1e293b">單元 1 架構：從自己的機房，搬到 VPC 裡（12／30 板書重畫）</text>
+<text x="24" y="76" font-size="16" text-anchor="start" font-weight="700" fill="#1e293b">搬家前：自己的機房</text>
+<rect x="24" y="90" width="270" height="200" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/><rect x="38" y="140" width="90" height="76" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+<text x="83.0" y="164.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">主機</text>
+<text x="83.0" y="185.0" text-anchor="middle" font-size="13" fill="#475569">帳密寫在</text>
+<text x="83.0" y="203.0" text-anchor="middle" font-size="13" fill="#475569">設定裡</text>
+<path d="M196,146 v64 a42.0,12 0 0 0 84,0 v-64" fill="#f8fafc" stroke="#475569" stroke-width="2"/><ellipse cx="238.0" cy="146" rx="42.0" ry="12" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+<text x="238" y="190" font-size="15" text-anchor="middle" font-weight="700" fill="#1e293b">資料庫</text>
+<path d="M162,108 V250" stroke="#475569" stroke-width="5"/><text x="162" y="272" font-size="13" text-anchor="middle" font-weight="400" fill="#475569">內網防火牆</text>
+<path d="M128,180 H192" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#k)"/>
+<path d="M159,300 V352" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#r)"/>
+<text x="174" y="332" font-size="13" text-anchor="start" font-weight="700" fill="#b91c1c">搬上雲，每一塊都有對應</text>
+<rect x="24" y="364" width="270" height="36" rx="8" fill="#fff" stroke="#cbd5e1"/><text x="36" y="387" font-size="13" text-anchor="start" font-weight="400" fill="#475569">機房</text>
+<text x="158" y="387" font-size="14" text-anchor="start" font-weight="700" fill="#1e3a8a">→ VPC</text>
+<rect x="24" y="408" width="270" height="36" rx="8" fill="#fff" stroke="#cbd5e1"/><text x="36" y="431" font-size="13" text-anchor="start" font-weight="400" fill="#475569">內網防火牆</text>
+<text x="158" y="431" font-size="14" text-anchor="start" font-weight="700" fill="#1e3a8a">→ 安全群組 SG</text>
+<rect x="24" y="452" width="270" height="36" rx="8" fill="#fff" stroke="#cbd5e1"/><text x="36" y="475" font-size="13" text-anchor="start" font-weight="400" fill="#475569">設定檔裡的帳密</text>
+<text x="158" y="475" font-size="14" text-anchor="start" font-weight="700" fill="#1e3a8a">→ Secrets Manager</text>
+<rect x="24" y="496" width="270" height="36" rx="8" fill="#fff" stroke="#cbd5e1"/><text x="36" y="519" font-size="13" text-anchor="start" font-weight="400" fill="#475569">自己裝的資料庫</text>
+<text x="158" y="519" font-size="14" text-anchor="start" font-weight="700" fill="#1e3a8a">→ RDS</text>
+<rect x="400" y="90" width="580" height="450" rx="14" fill="#f8fafc" stroke="#2563eb" stroke-width="2"/><text x="416" y="114" font-size="15" text-anchor="start" font-weight="700" fill="#1e3a8a">VPC：cxcxc-rds-vpc</text>
+<rect x="416" y="128" width="548" height="136" rx="10" fill="#eff6ff" stroke="#2563eb"/><text x="430" y="150" font-size="14" text-anchor="start" font-weight="700" fill="#1e3a8a">公有子網路 public1</text>
+<rect x="440" y="164" width="190" height="84" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="535.0" y="192.0" text-anchor="middle" font-size="15" font-weight="700" fill="#b91c1c">主機 cxcxc-app-host</text>
+<text x="535.0" y="213.0" text-anchor="middle" font-size="13" fill="#475569">EC2，網站和指令</text>
+<text x="535.0" y="231.0" text-anchor="middle" font-size="13" fill="#475569">都從這裡連資料庫</text>
+<rect x="1010" y="164" width="164" height="84" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+<text x="1092.0" y="192.0" text-anchor="middle" font-size="15" font-weight="700" fill="#9a3412">Secrets Manager</text>
+<text x="1092.0" y="213.0" text-anchor="middle" font-size="13" fill="#475569">AWS 的服務</text>
+<text x="1092.0" y="231.0" text-anchor="middle" font-size="13" fill="#475569">不在 VPC 裡</text>
+<path d="M630,206 H1006" fill="none" stroke="#ea580c" stroke-width="2" marker-end="url(#o)"/>
+<text x="800" y="196" font-size="13" text-anchor="middle" font-weight="400" fill="#9a3412">主機拿自己的 IAM 角色去要密碼</text>
+<rect x="416" y="330" width="548" height="194" rx="10" fill="#fff" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="7 5"/><text x="690" y="514" font-size="13" text-anchor="middle" font-weight="700" fill="#b91c1c">子網路群組 subnet group：告訴 RDS 只能放在這兩格</text>
+<rect x="430" y="344" width="250" height="148" rx="10" fill="#eff6ff" stroke="#2563eb"/><text x="444" y="366" font-size="14" text-anchor="start" font-weight="700" fill="#1e3a8a">私有子網路 private1</text>
+<rect x="700" y="344" width="250" height="148" rx="10" fill="#eff6ff" stroke="#2563eb"/><text x="714" y="366" font-size="14" text-anchor="start" font-weight="700" fill="#1e3a8a">私有子網路 private2</text>
+<path d="M1092,252 V458 H629" fill="none" stroke="#ea580c" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#o)"/>
+<text x="1002" y="480" font-size="13" text-anchor="start" font-weight="400" fill="#9a3412">建立並更換管理密碼</text>
+<rect x="455" y="376" width="170" height="104" rx="8" fill="none" stroke="#dc2626" stroke-width="3"/><path d="M495,394 v44 a45.0,12 0 0 0 90,0 v-44" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/><ellipse cx="540.0" cy="394" rx="45.0" ry="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+<text x="540" y="428" font-size="17" text-anchor="middle" font-weight="700" fill="#b91c1c">RDS</text>
+<text x="540" y="470" font-size="13" text-anchor="middle" font-weight="700" fill="#b91c1c">安全群組 cxcxc-rds-sg</text>
+<path d="M610,248 V370" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#r)"/>
+<text x="622" y="298" font-size="13" text-anchor="start" font-weight="700" fill="#b91c1c">5432，只准主機的安全群組進來</text>
+<text x="825" y="400" font-size="13" text-anchor="middle" font-weight="400" fill="#475569">RDS 規定至少選兩個可用區域</text>
+<text x="825" y="422" font-size="13" text-anchor="middle" font-weight="400" fill="#475569">實際放哪一格由 RDS 決定</text>
+<rect x="310" y="176" width="76" height="60" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+<text x="348.0" y="202.0" text-anchor="middle" font-size="15" font-weight="700" fill="#065f46">IGW</text>
+<text x="348.0" y="223.0" text-anchor="middle" font-size="13" fill="#475569">對外出口</text>
+<path d="M440,206 H390" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#g)"/>
+<rect x="400" y="566" width="280" height="104" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+<text x="540.0" y="604.0" text-anchor="middle" font-size="15" font-weight="700" fill="#065f46">公有子網路的路由表 RT</text>
+<text x="540.0" y="625.0" text-anchor="middle" font-size="13" fill="#475569">有 0.0.0.0/0 → IGW</text>
+<text x="540.0" y="643.0" text-anchor="middle" font-size="13" fill="#475569">所以走得到網際網路</text>
+<rect x="700" y="566" width="280" height="104" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+<text x="840.0" y="604.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">私有子網路的路由表 RT</text>
+<text x="840.0" y="625.0" text-anchor="middle" font-size="13" fill="#475569">只有 local，沒有往外的路</text>
+<text x="840.0" y="643.0" text-anchor="middle" font-size="13" fill="#475569">所以外面連不進來</text>
+<text x="24" y="590" font-size="14" text-anchor="start" font-weight="700" fill="#1e293b">同一個 VPC 裡，差別只在路由表：</text>
+<text x="24" y="614" font-size="14" text-anchor="start" font-weight="400" fill="#475569">有沒有往 IGW 的那一條，決定了</text>
+<text x="24" y="636" font-size="14" text-anchor="start" font-weight="400" fill="#475569">子網路是「公有」還是「私有」。</text>
+</svg>

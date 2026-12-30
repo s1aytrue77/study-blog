@@ -233,7 +233,7 @@ flowchart LR
 | 登入 | 資料庫帳號加密碼 | 可以用 **IAM 驗證**，拿 15 分鐘有效的 token 登入，不用保存長期密碼 |
 | 還原 | `pg_dump`，只能回到備份那一刻 | **Point In Time**，在保留期限內可以指定時間，還原成一座新的資料庫 |
 
-上面第五節沒救回來的那 3 筆，就是 Point In Time 要解決的問題。說明文件：[RDS 的 IAM 驗證](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.html)、[還原到指定時間](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html)。
+上面第五節沒救回來的那 3 筆，就是 Point In Time 要解決的問題，實作在 [[AWS/07 Amazon RDS 把資料庫搬上雲|Amazon RDS 筆記]]。說明文件：[RDS 的 IAM 驗證](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.html)、[還原到指定時間](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html)。
 
 ## 做完要收的東西
 
