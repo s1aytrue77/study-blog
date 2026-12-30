@@ -215,3 +215,26 @@ a.card {
     background: var(--highlight);
   }
 }
+
+// 小遊戲：嵌入的遊戲畫面與全螢幕按鈕
+.game-frame {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  height: 720px;
+  margin: 1rem auto;
+  border: 0;
+  border-radius: 16px;
+}
+
+a.game-open {
+  display: block;
+  max-width: 440px;
+  margin: 1rem auto 0;
+  padding: 0.7rem 1rem;
+  border-radius: 12px;
+  background: var(--secondary);
+  color: var(--light) !important;
+  font-weight: 700;
+  text-align: center;
+}

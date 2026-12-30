@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>資料庫值班員</title>
+<meta name="description" content="12 關學會 Amazon RDS：關好大門、發對鑰匙、找出誰擋住誰、倒回刪除前那一刻。改編自 CKC102_林聖博 的課堂實作。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light;--ink:#0c2c3a;--sky:#79cfd2;--sky2:#a5e2e2;--db:#2d3f9e;--db2:#4a60cc;--note:#ffd84d;--red:#c9341d;--ok:#0b6e63;--soft:#e4f1f2}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:#0a363d;color:var(--ink);font:16px/1.5 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;display:grid;place-items:center;overflow:hidden}
+#app{position:relative;width:100%;height:100%;overflow:hidden;background:var(--sky)}
+.view{height:100%;display:flex;flex-direction:column}.view[hidden]{display:none}
+h1,h2,p{margin:0}h1{font-size:34px;line-height:1.15}h2{font-size:22px;line-height:1.25}
+button,.btn{font:inherit;font-weight:700;border:0;border-radius:12px;min-height:46px;padding:6px 10px;color:inherit;background:var(--soft);cursor:pointer;display:grid;place-items:center;text-decoration:none;line-height:1.3}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--db2);outline-offset:2px}
+.main{background:var(--db);color:#fff}.main:disabled{opacity:.55}
+.scroll{flex:1;min-height:0;overflow:hidden auto}
+svg{display:block;width:100%}svg text{font-family:inherit;font-weight:700;text-anchor:middle}
+code{font:700 .9em/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+/* 地圖 */
+#map .scroll{padding:18px 18px 8px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:8px;align-items:end}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;margin-top:14px}
+.node{position:relative;background:#fff;border-radius:16px;min-height:94px;padding:8px 4px 6px;align-content:center;gap:2px;font-size:15px;box-shadow:0 4px 0 #0c2c3a33}
+.node b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--db);color:#fff;font-size:17px}
+.node.now{background:var(--note)}.node:disabled{background:#ffffff70;box-shadow:none;color:#24505c}.node:disabled b{background:#4f8f96}
+.st{display:flex;gap:2px;height:16px}.st svg{width:16px;height:16px}.st path{fill:#c6d8da}.st .y{fill:#e8a900}
+.small{font-size:14px;margin-top:14px}
+.foot{flex:none;display:flex;gap:10px;padding:8px 16px 16px}.foot .main{flex:1;min-height:50px}
+/* 關卡 */
+.bar{flex:none;display:flex;align-items:center;gap:8px;padding:8px 16px 4px;font-weight:700}
+.bar button{background:none;min-height:44px;padding:0 6px 0 0;text-decoration:underline;text-underline-offset:4px;font-size:15px}.bar span:nth-child(2){flex:1;text-align:center}
+#lv .st{height:20px}#lv .bar .st svg{width:20px;height:20px}
+.ticket{margin:0 16px;background:#fff;border-radius:14px;padding:10px 12px;font-size:15.5px;position:relative}
+.ticket b{display:block;font-size:18px;line-height:1.3;margin-bottom:2px}
+.log{background:#10262b;color:#fff;border-radius:8px;padding:6px 10px;margin-top:6px;font-size:14.5px}
+#stage{margin-top:4px}
+#panel{background:#fff;padding:10px 16px 12px;flex:1 0 auto}
+#pills{display:flex;flex-wrap:wrap;gap:6px}
+#pills span{font-size:14px;font-weight:700;border-radius:20px;padding:2px 10px;background:var(--soft)}#pills .ok{background:var(--ok);color:#fff}#pills .no{background:var(--red);color:#fff}#pills .go{background:var(--note)}
+#say{min-height:50px;margin:6px 0 4px;font-size:15.5px}
+.ctl{display:grid;grid-template-columns:6.1em minmax(0,1fr);gap:8px;align-items:center;margin-top:8px}.ctl.wide{grid-template-columns:minmax(0,1fr);gap:3px;margin-top:9px}
+.ctl>span,.ctl>label{font-size:15px;font-weight:700;line-height:1.3}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}.seg button{font-size:15px;padding:4px;min-height:44px}
+button[aria-pressed=true]{background:var(--ink);color:#fff}
+.row{display:grid;grid-template-columns:2.6em 3em minmax(0,1fr) 4.6em;width:100%;text-align:left;justify-items:start;gap:6px;margin-top:6px;font-size:15px;min-height:44px}
+.row.head{background:none;min-height:0;padding:0 10px;font-size:14px;font-weight:700;margin-top:4px;display:grid}
+.seq{display:grid;gap:6px;margin-top:6px}.seq button{grid-template-columns:26px 1fr;gap:10px;justify-items:start;text-align:left;font-size:15.5px;min-height:44px;padding:4px 10px}
+.seq i{font-style:normal;width:26px;height:26px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-size:14px}
+.tm{display:flex;justify-content:space-between;align-items:center}.tm output{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:46px;margin:0;cursor:grab;touch-action:pan-y;background:linear-gradient(#c9d8da,#c9d8da) center/100% 12px no-repeat}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:42px;border-radius:10px;background:var(--db);border:3px solid #fff;box-shadow:0 1px 5px #0007}
+input::-moz-range-thumb{width:24px;height:36px;border-radius:10px;background:var(--db);border:3px solid #fff;box-shadow:0 1px 5px #0007}
+.ends{display:flex;justify-content:space-between;font-size:14px;margin-top:-6px}
+#lv .foot{background:#fff}
+/* 過關 */
+#win{position:absolute;inset:0;background:#0a363dcc;display:flex;align-items:flex-end}#win[hidden]{display:none}
+#sheet{background:#fff;border-radius:22px 22px 0 0;width:100%;max-height:94%;overflow:auto;padding:18px 18px 16px;animation:up .3s}
+#sheet .st{height:46px;justify-content:center;gap:8px;margin-bottom:6px}#sheet .st svg{width:46px;height:46px}#sheet .y{animation:pop .45s backwards}
+#sheet h2{text-align:center;margin-bottom:8px;font-size:24px}
+.fact{background:var(--note);border-radius:12px;padding:10px 12px;margin-top:10px}
+.cmd{background:#10262b;color:#fff;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:15px}.cmd small{display:block;font-size:14px;color:#a5e2e2}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.two .main{grid-column:1/-1;min-height:50px}
+@keyframes up{from{transform:translateY(60%)}}@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.35)}}
+#sheet .y{transform-origin:center;transform-box:fill-box}
+.shk{animation:shk .1s 5}@keyframes shk{50%{transform:translateX(5px)}}
+.hop{animation:hop .4s 3}@keyframes hop{50%{transform:translateY(-10px)}}
+@media(max-height:700px){#stage svg{height:112px}.ctl{margin-top:6px}.ctl.wide{margin-top:5px}#panel{padding-top:8px}.bar{padding-top:4px}.ticket{padding:8px 12px}}
+@media(min-width:600px){#app{width:440px;height:min(100%,820px)}}
+@media(min-width:600px) and (min-height:840px){#app{border-radius:22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app">
+<section class="view" id="map"><div class="scroll"><div class="hero"><div><h1>資料庫值班員</h1><p style="margin-top:6px">顧資料庫的人請假了，今天換你值班。12 張單子，一張學一件事。</p></div><div id="face"></div></div><div id="grid"></div><p class="small">改編自我 12／30 的 AWS RDS 課堂實作。標「我的實測」的數字是我量到的，單子裡的人物和編號是虛構的。星星只存在你的瀏覽器裡。</p></div><div class="foot"><button class="main" id="start"></button></div></section>
+<section class="view" id="lv" hidden><div class="bar"><button id="back">回地圖</button><span id="name"></span><span class="st" id="left" role="img"></span></div>
+<div class="scroll" style="display:flex;flex-direction:column"><div class="ticket" id="ticket"></div><div id="stage"></div><div id="panel"><div id="pills"></div><div id="say" aria-live="polite"></div><div id="ctls"></div></div></div>
+<div class="foot"><button id="hint">提示</button><button id="skip" hidden>先跳過</button><button class="main" id="run">測試</button></div></section>
+<div id="win" hidden><div id="sheet" role="dialog" aria-modal="true" aria-labelledby="wt"></div></div>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const NOTE='https://s1aytrue77.github.io/study-blog/AWS/07-Amazon-RDS-%E6%8A%8A%E8%B3%87%E6%96%99%E5%BA%AB%E6%90%AC%E4%B8%8A%E9%9B%B2';
+const FORM=302,ADD=63,DEL=268; // 14:46:00 之後幾秒：表單預設值、新增 3 則、刪表
+const two=n=>String(n).padStart(2,'0'),clock=s=>`14:${two(46+Math.floor(s/60))}:${two(s%60)}`;
+const seg=(label,...opts)=>({t:'seg',label,opts});
+// 一筆測試：誰、停在第幾個關口（null＝走到資料庫）、算不算過、說明
+const T=(who,stop,ok,say,bad)=>({who,stop,ok:!!ok,say,bad});
+
+/* ---------- 十二關 ---------- */
+const L=[
+{n:'關好大門',ask:'主管：「資料庫要開在雲上，外人不能碰到，我們的網站要連得到。」',gates:['走進網路','資料庫門口'],
+ ctl:[seg('放在哪裡','對外子網路','私有子網路'),seg('門口放行','任何人','網站主機')],v:[0,0],
+ test:v=>[T('網站主機',null,1,'網站主機連得到。'),
+  v[0]?T('外人',0,1,'外人沒有路可以走進來。',1):T('外人',v[1]?1:null,0,v[1]?'外人走到門口了，只剩一條規則在擋。換個外面走不到的地方。':'外人一路走進資料庫了！',1),
+  v[1]?T('隔壁機器',1,1,'同網路的其他機器也被擋在門口。',1):T('隔壁機器',null,0,'同一個網路裡的其他機器，也能直接連進來。',1)],
+ hint:'要兩道防線：外面沒有路，門口也只認得網站主機。',
+ learn:'資料庫放私有子網路，安全群組只放行網站主機。',
+ fact:'我從兩邊都測過：主機回 accepting connections，外面的 CloudShell 回 no response。門口要填主機的安全群組，不要填 IP，主機換 IP 也不用改規則。',
+ cmd:['在主機和外面各試一次','pg_isready -h 端點 -p 5432'],sec:'一開一座外人連不進來的資料庫'},
+{n:'搬家不漏件',ask:'同事：「舊資料庫有 100 萬則評論，搬上來，一則都不能少。」',gates:['還原','整理','核對'],
+ ctl:[seg('舊帳號權限','一起搬','先略過'),seg('搬完之後','直接開站','重新認識資料'),seg('怎麼確認','沒報錯就好','數筆數')],v:[0,0,0],
+ test:v=>[T('搬家車',v[0]?null:0,v[0],v[0]?'資料都進來了。':'報錯了：新資料庫裡，還沒有舊的那個帳號。'),
+  T('查評論',v[1]?null:1,v[1],v[1]?'資料庫知道怎麼查比較快。':'剛搬完，資料庫還不了解這批資料，容易挑到慢的查法。'),
+  T('主管點名',v[2]?null:2,v[2],v[2]?'1,000,000 筆，和搬之前一樣。':'「一則都沒少，證據呢？」你拿不出數字。')],
+ hint:'還原會卡在一個不存在的帳號；搬完還有兩件事要做。',
+ learn:'還原、整理、核對，三步都做完才算搬好。',
+ fact:'我的實測：7.838 秒搬完 1,000,000 筆，共 211 MB。',
+ cmd:['還原、整理、核對','pg_restore --no-privileges -d reviews reviews.dump<br>ANALYZE reviews;<br>SELECT count(*) FROM reviews;'],sec:'二舊資料搬上雲一筆都不能少'},
+{n:'發對鑰匙',ask:'工程師：「網站帳號現在什麼都能做，連整張表都刪得掉。幫我改成剛好夠用。」',gates:['登入','檢查權限'],
+ ctl:[seg('看評論','不給','給'),seg('新增評論','不給','給'),seg('修改評論','不給','給'),seg('表的擁有者','不是','是')],v:[0,0,0,1],
+ test:v=>[...['看評論','寫評論','改評論'].map((w,i)=>v[i]||v[3]?T(w,null,1,v[3]?`${w}沒問題，因為它是擁有者，什麼都能做。`:`${w}沒問題。`):T(w,1,0,`${w}被擋：permission denied。網站壞掉了。`)),
+  v[3]?T('刪整張表',null,0,'整張表被刪掉了！擁有者什麼都能做。',1):T('刪整張表',1,1,'刪表被擋：must be owner of table reviews。',1)],
+ hint:'擁有者會蓋過其他設定。先拿掉它，再把網站真正需要的補上。',
+ learn:'只給需要的權限。該過的過、該擋的擋，兩種都要測。',
+ fact:'給權限之前，我也先試過一次，新增評論出現 permission denied，確定真的有在擋。',
+ cmd:['只給三種權限','GRANT SELECT, INSERT, UPDATE<br>ON reviews TO cxcxc_app;'],sec:'三誰能動資料要管得住'},
+{n:'不用密碼登入',ask:'資安：「主機上不要再放密碼。讓它用 IAM 身分，換一張短效憑證登入。」',gates:['IAM 政策','RDS','資料庫帳號'],
+ ctl:[seg('RDS 接受','只有密碼','密碼和 IAM'),seg('資料庫帳號','一般帳號','給 rds_iam'),seg('政策寫的是','資料庫名稱','資源 ID')],v:[0,0,0],
+ test:v=>{const s=!v[2]?0:!v[0]?1:!v[1]?2:null;return[T('網站主機',s,s===null,['政策裡寫名稱沒有用，AWS 認的是資源 ID。','RDS 還不收這種憑證，要先打開 IAM 驗證。','這個帳號不能用憑證登入，少了 rds_iam。'][s]||'換到憑證，登入成功。'),T('過期憑證',s===0?0:1,1,'超過 15 分鐘的憑證，不能再拿來登入。',1)]},
+ hint:'三個地方都要設，少一個就卡住。',
+ learn:'IAM 驗證要設三個地方：RDS、資料庫帳號、IAM 政策。',
+ fact:'我的實測：打開之後，剩餘記憶體從約 144 MB 最低掉到約 107 MB。正式環境要先選大一點的規格。',
+ cmd:['讓帳號可以用憑證登入','GRANT rds_iam TO cxcxc_app_iam;'],sec:'三誰能動資料要管得住'},
+{n:'網頁好慢',ask:'客服：「查某堂課的最新評論，10 個人一起看就要等 11 秒！」',gates:['找資料','回到網頁'],
+ ctl:[{...seg('索引建在','先不建','評論內容','課程＋時間'),wide:1},{...seg('怎麼建','先鎖住再建','邊用邊建'),wide:1}],v:[0,0],
+ test:v=>[v[0]===2?T('10 人查詢',null,1,'1.574 毫秒，馬上就好。'):T('10 人查詢',0,0,v[0]?'這條查詢用不到這個索引，還是要整張表翻一遍。':'整張表翻一遍，平均等 11.3 秒。'),
+  v[0]&&!v[1]?T('寫評論的人',0,0,'建索引的時候，沒人能寫評論。'):T('寫評論的人',null,1,'寫評論沒受影響。')],
+ hint:'看單子怎麼查的：先挑「某堂課」，再排「最新」。',
+ learn:'先找出最花時間的查詢，再照它的條件建索引。',
+ fact:'我的實測：平均等待從 11,328 毫秒變成 1.574 毫秒，每秒完成從 0.88 次變成 6,354.85 次。規格沒加大，建索引花 19.8 秒。',
+ cmd:['建的時候還能寫評論','CREATE INDEX CONCURRENTLY<br>reviews_course_created_idx<br>ON reviews (course, created_at);'],sec:'四網頁慢或卡住找出原因'},
+{n:'誰擋住了誰',ask:'小美：「我改評論改了十分鐘，一直轉圈。」只能中斷一個人，選誰？',gates:['等鎖','改評論'],
+ ctl:[{t:'rows',rows:[['101','小美','修改中','等 102'],['102','小華','修改中','等 103'],['104','小安','沒在做事','沒有'],['103','小明','改到一半沒結束','沒有']]}],v:[0],
+ test:v=>{const k=v[0],cut=w=>T(w,0,0,`${w}被你中斷了，他的修改沒完成。`);return[k===1?cut('小華'):k===3?T('小華',null,1,'鎖放開了，小華改好了。'):T('小華',0,0,'小華還在等 103，鎖沒有放開。'),k===0?cut('小美'):k===3?T('小美',null,1,'接著輪到小美，也改好了。'):T('小美',0,0,k===1?'小美前面，換成 103 擋著。':'小美還在等。'),k===2?T('小安',0,0,'小安被中斷了，他只是開著連線，沒擋到人。'):T('小安',null,1,'小安沒受影響。')]},
+ hint:'順著「在等誰」往回找，找到那個自己沒在等、卻改到一半的人。',
+ learn:'要中斷的是源頭，不是排隊的人。',
+ fact:'Database Insights 看得到有人在等鎖（Lock:transactionid），看不出是誰擋的，要自己查。被中斷的人，還沒確定的修改會全部取消。',
+ cmd:['先找出擋路的編號，再中斷它','SELECT pg_blocking_pids(101);<br>SELECT pg_terminate_backend(103);'],sec:'四網頁慢或卡住找出原因'},
+{n:'倒回刪除前',ask:'同事：「我把整張評論表刪掉了…」免費方案，只能開單一可用區域。',log:'終端機紀錄（UTC）<br>06:47:03　新增 3 則評論<br>06:50:28　DROP TABLE reviews',gates:['表被刪','3 則新增'],at:[(360-DEL)/360,(360-ADD)/360],from:'現在',
+ ctl:[seg('可用性','Multi-AZ','單一區域'),{t:'time',label:'還原到（台灣時間）'}],v:[0,FORM],
+ test:v=>{if(!v[0]){v[1]=FORM;return[{...T('還原表單',null,0,'紅字：免費方案不能選 Multi-AZ。改好再送，送出前整張表單再看一次。'),to:0}]}
+  const s=v[1],to=(360-s)/360;return[{...T('評論表',null,s<DEL,s<DEL?'評論表還在。':`${clock(s)}，表已經被刪了。回得不夠早。`),to},{...T('最後 3 則',null,s<DEL&&s>ADD,s>=DEL?'表都不見了，3 則當然也沒有。':s>ADD?'3 則新評論都在。':`${clock(s)}，那 3 則還沒寫進來。回得太早了。`),to}]},
+ hint:'台灣時間是 UTC 加 8 小時。選在新增之後、刪除之前。',
+ learn:'還原時間選在新增之後、刪除之前，送出前再看一次。',
+ fact:'我第一次就踩雷：表單出現紅字，改完重送，時間應該是跳回了預設的 14:51:02，比刪除晚 34 秒。第二次選 14:49:00，1,000,004 筆全部回來。',
+ cmd:['主控台','資料庫 → 動作 → 還原到時間點'],sec:'五資料被誤刪救回來再接回網站'},
+{n:'偷偷換過來',ask:'主管：「救回來的是另一座資料庫，換給網站用，連線位址不能改。」',gates:['執行'],
+ ctl:[{t:'seq',items:['還原的那座：設新密碼','舊的那座：名字加上 -old','還原的那座：換上原本的名字','核對筆數','IAM 政策：換成新的資源 ID','刪掉 -old'],show:[5,2,4,0,3,1]}],v:[],
+ rule:[()=>'',()=>'',h=>!h(1)?'原本的名字還被舊的那座占著。':!h(0)?'還沒設新密碼，換過來也登不進去。':'',h=>!h(2)?'還沒換過來，數到的是舊的那座。':'',h=>!h(2)?'網站還連著舊的那座，現在改政策，它會登不進去。':'',h=>!h(2)?'還沒換過來，就把網站在用的刪了！':!h(3)?'還沒核對筆數就刪，出錯沒得回頭。':!h(4)?'IAM 政策還指著舊的那座。':''],
+ hint:'同一個名字不能有兩座。刪除永遠放最後。',
+ learn:'連線位址跟著名字走，所以交換名字，網站就不用改。',
+ fact:'換完要自己檢查三樣：密碼、資源 ID、儲存自動擴展又被打開了。講義實測，切換時網站約有 1 分 46 秒連不上，要先通知使用者。',
+ cmd:['主控台，兩座都做一次','修改 → 資料庫執行個體識別碼 → 立即套用'],sec:'五資料被誤刪救回來再接回網站'},
+{n:'三個警報',ask:'監控：「三個警報一起響。」平常 CPU 5～7%、連線 0。每個警報，先查哪裡？',gates:['看數字','找到原因'],
+ ctl:[['CPU 96.25%，連線 10',0],['CPU 約 5～10%，連線 50',0],['每秒寫入 952 次，空間一直掉',0]].map(a=>({...seg(a[0],'最花時間的查詢','沒關的連線','哪張大表'),wide:1})),v:[2,0,1],
+ test:v=>[v[0]===0?T('警報一',null,1,'10 個人不停查，是查詢太重。'):T('警報一',1,0,'連線才 10 條，也沒說寫入變多。CPU 滿了，是誰在用？'),
+  v[1]===1?T('警報二',null,1,'50 條連線沒做事，是程式忘了關。'):T('警報二',1,0,'CPU 很閒，不是查詢的問題。哪個數字不對勁？'),
+  v[2]===2?T('警報三',null,1,'匯出留下一張 2,830 MB 的大表。'):T('警報三',1,0,'空間一直變少，是有東西在長大。')],
+ hint:'跟平常的數字比，看是哪一個衝高。',
+ learn:'先記下平常的數字，再看是哪個衝高。只看 CPU 會漏掉連線塞滿。',
+ fact:'這個規格最多 78 條連線，用完網站就連不進來。我刪掉大表後，空間只回到約 17.1 GB，不是原本的 18.1 GB，因為交易日誌還占著。',
+ cmd:['看目前有哪些連線','SELECT pid, state, query<br>FROM pg_stat_activity;'],sec:'六忙不過來先看是哪個數字衝高'},
+{n:'分一條路',ask:'客服：「看評論的人暴增，主要資料庫忙不過來！」你開了一座唯讀複本。',gates:['網站程式','資料庫'],
+ ctl:[seg('寫評論','主要','複本'),seg('大家看評論','主要','複本'),seg('看自己剛寫的','主要','複本')],v:[0,0,1],
+ test:v=>[v[0]?T('寫評論',1,0,'被擋：cannot execute INSERT in a read-only transaction。'):T('寫評論',null,1,'寫進主要資料庫了。'),
+  v[1]?T('大家看評論',null,1,'分到複本，主要資料庫輕鬆了。'):T('大家看評論',1,0,'還是全擠在主要資料庫。RDS 不會自動分流。'),
+  v[2]?T('剛留言的人',1,0,'「我的評論呢？」可能還沒複製到複本。'):T('剛留言的人',null,1,'馬上看到自己剛寫的評論。')],
+ hint:'複本只能看，而且會慢一點點才拿到新資料。',
+ learn:'看的分到複本，寫的留在主要；寫完馬上要看的，也留在主要。',
+ fact:'我的實測：10 人同時查複本，平均 1.444 毫秒，每秒 6,923 次。複本是分擔查詢，不等於高可用，高可用是另一區的備援。',
+ cmd:['確認這座是不是複本','SELECT pg_is_in_recovery();'],sec:'七看的人變多分到唯讀複本'},
+{n:'交班總檢修',ask:'上一班的交接：',log:'・早上有人差點把整張表刪掉<br>・換過資料庫之後，主機用憑證登不進去<br>・課程開賣時，主要資料庫忙不過來',gates:['門口','權限','資料庫'],
+ ctl:[seg('門口放行','任何人','網站主機'),seg('網站帳號','擁有者','看／增／改'),seg('IAM 政策','舊資源 ID','新資源 ID'),seg('查詢索引','沒有','課程＋時間'),seg('看評論送去','主要','複本')],v:[1,0,0,1,0],
+ test:v=>[v[0]?T('隔壁機器',0,1,'不認識的機器被擋在門口。',1):T('隔壁機器',null,0,'門口原本是好的，你把它打開了。',1),
+  v[1]?T('刪整張表',1,1,'刪表被擋下來。',1):T('刪整張表',null,0,'整張表又被刪了！',1),
+  v[2]?T('網站主機',null,1,'用憑證登入成功。'):T('網站主機',1,0,'PAM authentication failed。政策指的是舊的那座。'),
+  v[3]?T('10 人查詢',null,1,'索引還在，1.574 毫秒。'):T('10 人查詢',2,0,'索引本來有，被你拿掉了，又要等 11 秒。'),
+  v[4]?T('大家看評論',null,1,'分到複本了。'):T('大家看評論',2,0,'還是全擠在主要資料庫。')],
+ hint:'交接有三句話，剛好對到三個設定。其他的本來就對，不要動。',
+ learn:'症狀先對到設定，只改有問題的地方。',
+ fact:'換過資料庫之後，名字一樣，資源 ID 不一樣。我換完之後 IAM 登入被拒絕，改了政策，等幾分鐘才好。',
+ cmd:['改完就整套再測一次','主機連得到、外人連不到、筆數對、刪表被擋'],sec:'哪些可以放手哪些還是自己的事'},
+{n:'下班關燈',ask:'主管：「練習做完了，東西放著都會收費。全部關掉再走。」',gates:['刪除'],
+ ctl:[{t:'seq',items:['唯讀複本','主要資料庫','自己加的政策和群組','CloudFormation 堆疊','不需要的快照'],show:[3,1,4,2,0]}],v:[],
+ rule:[()=>'',h=>!h(0)?'複本還掛在它下面。後來加的先刪。':'',h=>!h(1)?'資料庫還在用這些群組，刪不掉。':'',h=>!h(2)?'裡面的網路還被你後來加的東西用著，刪不掉。':'',h=>!h(1)?'主要資料庫還沒刪，最後那份快照還沒做。':''],
+ hint:'後來加的先刪，還有東西在用的刪不掉。',
+ learn:'後來加的先刪，最後回頭看一次，隔天再看帳單。',
+ fact:'「刪除」是灰的，是因為開了刪除保護，到「修改」關掉就好。自動備份也要取消保留，不然資料庫刪了，備份還在。',
+ cmd:['最後回頭看，都要是 0','RDS 資料庫、快照、保留的備份<br>Secrets Manager、EC2、CloudFormation'],sec:'八收尾照順序關掉所有收費項目'}
+];
+
+/* ---------- 存檔 ---------- */
+let save={s:[],open:1};
+try{const x=JSON.parse(localStorage.getItem('rds-quest'));if(x&&Array.isArray(x.s))save=x}catch{}
+const keep=()=>{try{localStorage.setItem('rds-quest',JSON.stringify(save))}catch{}};
+const star=(n,a)=>[1,2,3].map(i=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path class="${i<=n?'y':''}" ${a?`style="animation-delay:${i*.18}s"`:''} d="M12 1.6l3.2 6.7 7.3 1-5.3 5.1 1.3 7.3L12 18.2l-6.5 3.5 1.3-7.3L1.500 9.300l7.300-1z"/></svg>`).join('');
+
+/* ---------- 圖 ---------- */
+const FACE={bad:'M168 112l12 12m0-12l-12 12M220 112l12 12m0-12l-12 12M186 146q14-14 28 0',idle:'M174 114v8M226 114v8M188 142h24',good:'M166 122q8-12 16 0M218 122q8-12 16 0M184 136q16 18 32 0'};
+const db=(f)=>`<g><ellipse cx="200" cy="211" rx="74" ry="9" opacity=".25"/><path d="M134 74V194a66 18 0 0 0 132 0V74Z" fill="var(--db)"/><path d="M236 86V209a66 18 0 0 0 30-15V74Z" opacity=".16"/><path d="M134 160a66 18 0 0 0 132 0" fill="none" stroke="var(--db2)" stroke-width="4"/><ellipse cx="200" cy="74" rx="66" ry="18" fill="var(--db2)"/><path class="dbf" d="${FACE[f]}" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g>`;
+$('face').innerHTML=`<svg viewBox="126 50 148 172" aria-hidden="true">${db('good')}</svg>`;
+const X0=32,X1=286,gx=(l,i)=>l.at?X0+(X1-X0)*l.at[i]:X0+(X1-X0)*(i+1)/(l.gates.length+.55);
+const stage=l=>`<svg viewBox="0 0 380 142" role="img" aria-label="${l.gates.join('、')}，最後是資料庫"><circle cx="336" cy="70" r="66" fill="var(--sky2)"/><path d="M-900 126H1300" stroke="#5fb4ba" stroke-width="32"/><path d="M${X0-14} 114H${X1+10}" stroke="#fff" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round"/>
+${l.gates.map((g,i)=>{const x=gx(l,i),w=[...g].reduce((a,c)=>a+(c===' '?4:c<'~'?9.5:14.5),14);return`<g id="g${i}"><path d="M${x} 34V114" stroke="var(--ink)" stroke-width="5"/><rect x="${x-w/2}" y="10" width="${w}" height="26" rx="7" fill="#fff" stroke="var(--ink)" stroke-width="2"/><text x="${x}" y="28.500" font-size="14">${g}</text></g>`}).join('')}
+<g id="dbg"><g transform="translate(${336-200*.62} ${118-211*.62}) scale(.62)">${db('idle')}</g></g><g id="w" opacity="0"><g id="wi"><circle cx="0" cy="-37" r="12"/><path d="M-17 0v-7a17 17 0 0 1 34 0v7Z"/><path id="wf" d="M-5 -39v3M5 -39v3M-4 -31q4 4 8 0" fill="none" stroke="#fff" stroke-width="2.500" stroke-linecap="round"/></g><text y="17" font-size="14" id="wn"></text></g><g id="xx" opacity="0"><path d="M-9-9L9 9M9-9L-9 9" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M-9-9L9 9M9-9L-9 9" stroke="var(--red)" stroke-width="6" stroke-linecap="round"/></g></svg>`;
+
+/* ---------- 地圖 ---------- */
+let cur=0,v=[],tries=0,hinted=false,busy=false,token=0;
+const next=()=>{const i=L.findIndex((_,i)=>!save.s[i]&&i<save.open);return i<0?0:i};
+function map(){
+  token++;busy=false;$('lv').hidden=true;$('win').hidden=true;$('map').hidden=false;
+  const sum=save.s.reduce((a,b)=>a+(b||0),0),n=next(),all=L.every((_,i)=>save.s[i]);
+  $('grid').innerHTML=L.map((l,i)=>`<button class="node ${i===n&&!all?'now':''}" data-i="${i}" ${i<save.open?'':'disabled'} aria-label="第 ${i+1} 關 ${l.n}，${i<save.open?(save.s[i]||0)+' 顆星':'還沒解鎖'}"><b>${i+1}</b>${l.n}<span class="st">${i<save.open?star(save.s[i]||0):'未解鎖'}</span></button>`).join('');
+  document.querySelectorAll('.node:disabled .st').forEach(e=>{e.style.fontSize='13px';e.style.height='auto'});
+  $('start').textContent=all?`全部完成，${sum}／36 顆星`:sum?`繼續第 ${n+1} 關（${sum}／36 顆星）`:'開始值班';
+}
+$('grid').onclick=e=>{const b=e.target.closest('.node');if(b&&!b.disabled)open(+b.dataset.i)};
+$('start').onclick=()=>open(L.every((_,i)=>save.s[i])?Math.max(0,save.s.findIndex(x=>x<3)):next());
+$('back').onclick=map;
+
+/* ---------- 關卡 ---------- */
+const worth=()=>{const n=tries+(hinted?1:0);return n<1?3:n<3?2:1}; // 現在過關可以拿幾顆
+function open(i){
+  token++;cur=i;const l=L[i];v=[...l.v];tries=0;hinted=false;busy=false;
+  $('map').hidden=true;$('win').hidden=true;$('lv').hidden=false;
+  $('name').textContent=`第 ${i+1} 關`;
+  $('ticket').innerHTML=`<b>${l.n}</b>${l.ask}${l.log?`<div class="log">${l.log}</div>`:''}`;
+  $('stage').innerHTML=stage(l);$('pills').innerHTML='';
+  $('say').textContent=l.rule?'照順序點，再按一次可以拿掉。排好後按「測試」。':'改好設定，按「測試」，看誰過得去。';
+  $('skip').hidden=true;$('hint').hidden=false;
+  ctls();head();document.querySelector('#lv .scroll').scrollTop=0;
+}
+function head(){$('left').innerHTML=star(worth());$('left').setAttribute('aria-label',`現在過關可以拿 ${worth()} 顆星`);const s=L[cur].rule;$('run').disabled=busy||(s&&v.length<L[cur].ctl[0].items.length);$('run').textContent=busy?'測試中…':s&&v.length<L[cur].ctl[0].items.length?`還有 ${L[cur].ctl[0].items.length-v.length} 步沒排`:'測試'}
+function ctls(){
+  $('ctls').innerHTML=L[cur].ctl.map((c,k)=>c.t==='seg'?`<div class="ctl ${c.wide?'wide':''}" role="group" aria-label="${c.label}"><span>${c.label}</span><div class="seg">${c.opts.map((o,j)=>`<button data-k="${k}" data-j="${j}" aria-pressed="${v[k]===j}">${o}</button>`).join('')}</div></div>`
+   :c.t==='rows'?`<div class="row head"><span>編號</span><span>誰</span><span>狀態</span><span>在等誰</span></div>`+c.rows.map((r,j)=>`<button class="row" data-k="${k}" data-j="${j}" aria-pressed="${v[k]===j}">${r.map(x=>`<span>${x}</span>`).join('')}</button>`).join('')
+   :c.t==='time'?`<div class="tm" style="margin-top:8px"><label for="tm" style="font-size:15px;font-weight:700">${c.label}</label><output id="to" for="tm">${clock(v[k])}</output></div><input type="range" id="tm" min="0" max="360" step="1" value="${v[k]}" data-k="${k}" aria-valuetext="${clock(v[k])}"><div class="ends"><span>14:46</span><span>14:52</span></div>`
+   :`<div class="seq">${c.show.map(j=>{const p=v.indexOf(j);return`<button data-s="${j}" aria-pressed="${p>=0}"><i>${p>=0?p+1:''}</i>${c.items[j]}</button>`}).join('')}${v.length?'<button data-clear style="justify-items:center;grid-template-columns:1fr;background:none;text-decoration:underline">清空重排</button>':''}</div>`).join('');
+}
+$('ctls').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;
+  if('clear' in b.dataset){v=[];ctls();head();return}
+  if(b.dataset.s){const j=+b.dataset.s,p=v.indexOf(j);p>=0?v.splice(p,1):v.push(j);ctls();head();$('ctls').querySelector(`[data-s="${j}"]`).focus({preventScroll:true})}
+  else{v[b.dataset.k]=+b.dataset.j;$('ctls').querySelectorAll(`[data-k="${b.dataset.k}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b))}};
+$('ctls').oninput=e=>{v[e.target.dataset.k]=+e.target.value;const t=clock(+e.target.value);$('to').textContent=t;e.target.setAttribute('aria-valuetext',t)};
+$('hint').onclick=()=>{if(busy)return;hinted=true;$('say').innerHTML=`<b>提示：</b>${L[cur].hint}`;$('hint').hidden=true;head()};
+$('skip').onclick=()=>{save.open=Math.max(save.open,cur+2);keep();cur<L.length-1?open(cur+1):map()};
+
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const wait=ms=>new Promise(r=>setTimeout(r,calm()?Math.min(ms,60):ms));
+async function walk(l,t,fast){
+  const w=$('w'),end=t.to!=null?X0+(X1-X0)*t.to:t.stop==null?X1:gx(l,t.stop)-22,ms=calm()?0:(fast?380:650)*(.45+.55*(end-X0)/(X1-X0));
+  $('xx').setAttribute('opacity',0);$('wn').textContent=l.from&&t.who?t.who:t.who.length>5?'':t.who;
+  $('wi').setAttribute('fill',t.bad?'#c9341d':'#0b6e63');$('wi').classList.remove('shk');w.setAttribute('opacity',1);
+  await new Promise(r=>{const t0=performance.now(),f=n=>{const p=ms?Math.min(1,Math.max(0,(n-t0)/ms)):1;w.setAttribute('transform',`translate(${X0+(end-X0)*p} ${114-Math.abs(Math.sin(p*18))*4*(p<1)})`);p<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)});
+  if(t.stop!=null||!t.ok){$('xx').setAttribute('transform',`translate(${t.stop!=null&&t.to==null?gx(l,t.stop):end} ${t.stop!=null&&t.to==null?74:58})`);$('xx').setAttribute('opacity',1);$('wi').classList.add('shk')}
+  document.querySelector('#stage .dbf').setAttribute('d',FACE[t.ok?'good':'bad']);
+}
+// 排順序的關卡：一步一步執行，卡住就停
+const steps=l=>{const out=[],did=new Set,it=l.ctl[0].items;for(const j of v){const why=l.rule[j](x=>did.has(x));out.push(T(`${out.length+1}`,why?0:null,!why,why?`卡在「${it[j]}」：${why}`:`${it[j]}，完成。`));if(why)break;did.add(j)}return out};
+$('run').onclick=async()=>{
+  if(busy)return;const l=L[cur],me=++token;busy=true;const got=worth();head();$('hint').disabled=$('skip').disabled=true;
+  const ts=l.rule?steps(l):l.test(v);
+  $('pills').innerHTML=ts.map(t=>`<span>${l.rule?'第 '+t.who+' 步':t.who}</span>`).join('');
+  document.querySelector('#lv .scroll').scrollTo({top:0,behavior:calm()?'instant':'smooth'});
+  const P=[...$('pills').children];
+  for(let i=0;i<ts.length;i++){
+    P[i].className='go';$('say').textContent='';await walk(l,ts[i],l.rule);if(me!==token)return;
+    P[i].className=ts[i].ok?'ok':'no';P[i].textContent+=ts[i].ok?' ✓':' ✕';$('say').textContent=ts[i].say;
+    await wait(ts[i].ok?(l.rule?250:620):1050);if(me!==token)return;
+  }
+  busy=false;$('hint').disabled=$('skip').disabled=false;
+  const bad=ts.find(t=>!t.ok);
+  if(!bad)return win(got);
+  tries++;$('say').innerHTML=`<b>${l.rule?'第 '+bad.who+' 步':bad.who}：</b>${bad.say.replace(/</g,'&lt;')}`;document.querySelector('#stage .dbf').setAttribute('d',FACE.bad);
+  if(tries>=3&&cur<L.length-1&&cur+2>save.open)$('skip').hidden=false;
+  if(!l.rule)ctls();head();
+};
+function win(n){
+  const l=L[cur],last=cur===L.length-1;
+  save.s[cur]=Math.max(save.s[cur]||0,n);save.open=Math.max(save.open,Math.min(L.length,cur+2));keep();
+  const sum=save.s.reduce((a,b)=>a+(b||0),0);
+  $('sheet').innerHTML=`<div class="st" role="img" aria-label="${n} 顆星">${star(n,1)}</div><h2 id="wt" tabindex="-1">${last?'下班！辛苦了':'過關！'}</h2><p><b>${l.learn}</b></p><p class="fact">${l.fact}</p><div class="cmd"><small>${l.cmd[0]}</small><code>${l.cmd[1]}</code></div>${last?`<p style="margin-top:10px">你現在有 ${sum}／36 顆星。</p>`:''}
+<div class="two"><button class="main" data-a="next">${last?'回地圖':`下一關：${L[cur+1].n}`}</button><button data-a="again">${n<3?'再玩一次拿三星':'再玩一次'}</button><a class="btn" style="background:var(--soft)" href="${NOTE}#${encodeURIComponent(l.sec)}" target="_blank" rel="noopener">看這段筆記</a></div>`;
+  $('win').hidden=false;$('dbg').classList.add('hop');$('wt').focus({preventScroll:true});$('lv').inert=true;
+}
+$('sheet').onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;$('lv').inert=false;a.dataset.a==='again'?open(cur):cur<L.length-1?open(cur+1):map()};
+map();
+}
+</script>
+</body>
+</html>

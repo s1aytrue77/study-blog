@@ -54,6 +54,7 @@ tags:
     <a href="./主題/AWS">Amazon AWS</a>
     <a href="./學習手冊/01-AWS-圖解學習手冊">AWS 學習手冊</a>
     <a href="./學習手冊/03-雲端課程複習筆記">雲端課程複習筆記</a>
+    <a href="./小遊戲/01-資料庫值班員">小遊戲：資料庫值班員</a>
     <a href="./主題/企業雲端應用專題">企業雲端應用專題</a>
     <a href="./主題/GCP-CloudOps">GCP CloudOps</a>
   </div>
@@ -144,6 +145,11 @@ tags:
     <span class="card-icon">📘</span>
     <strong>學習手冊</strong>
     <span>兩份圖解手冊講清楚「為什麼」（AWS、DevSecOps），一份複習筆記用來查指令、流程和常見錯誤。</span>
+  </a>
+  <a class="card" href="./小遊戲/01-資料庫值班員">
+    <span class="card-icon">🎮</span>
+    <strong>小遊戲</strong>
+    <span>資料庫值班員：12 關學會 Amazon RDS，邊玩邊學，不用先看長文。</span>
   </a>
 </div>
 
