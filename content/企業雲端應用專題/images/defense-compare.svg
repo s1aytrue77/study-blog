@@ -15,11 +15,11 @@
   <!-- header row -->
   <rect class="rh" x="20" y="44" width="220" height="44"/>
   <rect class="hd" x="240" y="44" width="186" height="44"/>
-  <text class="hdt" x="333" y="71" text-anchor="middle">第二組</text>
+  <text class="hdt" x="333" y="71" text-anchor="middle">甲組</text>
   <rect class="hd" x="426" y="44" width="186" height="44"/>
-  <text class="hdt" x="519" y="71" text-anchor="middle">第三組</text>
+  <text class="hdt" x="519" y="71" text-anchor="middle">乙組</text>
   <rect class="hd" x="612" y="44" width="188" height="44"/>
-  <text class="hdt" x="706" y="71" text-anchor="middle">第四組</text>
+  <text class="hdt" x="706" y="71" text-anchor="middle">丙組</text>
 
   <!-- row E1 -->
   <rect class="rh" x="20" y="88" width="220" height="62"/>
@@ -72,5 +72,5 @@
   <rect class="cell" x="612" y="268" width="188" height="52"/>
   <text class="good" x="706" y="298" text-anchor="middle">✓</text>
 
-  <text class="cs" x="20" y="340" fill="#5a6b82">結論：第二組守得最聰明（停機保護）、第三組反應最快（防火牆秒修）、第四組防火牆自癒最慢是最大破口。</text>
+  <text class="cs" x="20" y="340" fill="#5a6b82">結論：甲組守得最聰明（停機保護）、乙組反應最快（防火牆秒修）、丙組防火牆自癒最慢是最大破口。</text>
 </svg>
