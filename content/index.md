@@ -164,7 +164,7 @@ tags:
 - [[Kubernetes/01 從虛擬機到容器|Kubernetes 課程筆記（共八篇）]]
 - [[VMware/01 虛擬化與 vSphere 概論|VMware 虛擬化課程筆記（共五篇）]]
 - [[Kali Linux/01 資安入門、Kali 安裝與資訊蒐集|Kali Linux 課程筆記（共四篇）]]
-- [[AWS/03 今日觀念總整理 S3 VPC EC2 與監控|Amazon AWS 課程筆記（共七篇）]]
+- [[AWS/03 今日觀念總整理 S3 VPC EC2 與監控|Amazon AWS 課程筆記（共八篇）]]
 - [[學習手冊/01 AWS 圖解學習手冊|AWS 圖解學習手冊]]
 - [[學習手冊/02 DevSecOps 圖解學習手冊|DevSecOps 圖解學習手冊]]
 - [[學習手冊/03 雲端課程複習筆記|雲端課程複習筆記]]
