@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif">
+  <style>
+    .h{fill:#1a3d6e;font-size:13px;font-weight:bold}
+    .atk{fill:#fdecec;stroke:#d73a4a;stroke-width:1.4}
+    .det{fill:#eef2f7;stroke:#1a3d6e;stroke-width:1.2}
+    .fix{fill:#e8f5ec;stroke:#0e8a16;stroke-width:1.4}
+    .t{fill:#12243d;font-size:12.5px}
+    .st{fill:#5a6b82;font-size:10.5px}
+    .arw{stroke:#9aa7bb;stroke-width:1.5;fill:none;marker-end:url(#m)}
+  </style>
+  <defs><marker id="m" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#9aa7bb"/></marker></defs>
+
+  <text x="440" y="24" text-anchor="middle" fill="#1a3d6e" font-size="17" font-weight="bold">四招攻擊 → 自動偵測 → 自動修復</text>
+
+  <text class="h" x="120" y="58" text-anchor="middle">攻擊招式</text>
+  <text class="h" x="360" y="58" text-anchor="middle">自動偵測</text>
+  <text class="h" x="620" y="58" text-anchor="middle">自動修復</text>
+  <text class="h" x="820" y="58" text-anchor="middle">結果</text>
+
+  <!-- rows -->
+  <!-- E1 -->
+  <rect class="atk" x="30" y="72" width="180" height="56" rx="8"/>
+  <text class="t" x="120" y="95" text-anchor="middle">E1 停機</text>
+  <text class="st" x="120" y="113" text-anchor="middle">stop-instances</text>
+  <rect class="det" x="258" y="72" width="204" height="56" rx="8"/>
+  <text class="t" x="360" y="95" text-anchor="middle">EventBridge</text>
+  <text class="st" x="360" y="113" text-anchor="middle">偵測到 stopped</text>
+  <rect class="fix" x="510" y="72" width="220" height="56" rx="8"/>
+  <text class="t" x="620" y="95" text-anchor="middle">自動 start-instances</text>
+  <text class="st" x="620" y="113" text-anchor="middle">重新開機</text>
+  <text class="st" x="820" y="104" text-anchor="middle">主機回線上</text>
+
+  <!-- E2 -->
+  <rect class="atk" x="30" y="150" width="180" height="56" rx="8"/>
+  <text class="t" x="120" y="173" text-anchor="middle">E2 灌記憶體 / CPU</text>
+  <text class="st" x="120" y="191" text-anchor="middle">SSM 壓力指令</text>
+  <rect class="det" x="258" y="150" width="204" height="56" rx="8"/>
+  <text class="t" x="360" y="173" text-anchor="middle">CloudWatch 告警</text>
+  <text class="st" x="360" y="191" text-anchor="middle">超過門檻</text>
+  <rect class="fix" x="510" y="150" width="220" height="56" rx="8"/>
+  <text class="t" x="620" y="173" text-anchor="middle">SSM 自動重啟容器</text>
+  <text class="st" x="620" y="191" text-anchor="middle">restart luanti</text>
+  <text class="st" x="820" y="182" text-anchor="middle">服務恢復</text>
+
+  <!-- E3 -->
+  <rect class="atk" x="30" y="228" width="180" height="56" rx="8"/>
+  <text class="t" x="120" y="251" text-anchor="middle">E3 刪防火牆</text>
+  <text class="st" x="120" y="269" text-anchor="middle">revoke UDP 30000</text>
+  <rect class="det" x="258" y="228" width="204" height="56" rx="8"/>
+  <text class="t" x="360" y="251" text-anchor="middle">AWS Config</text>
+  <text class="st" x="360" y="269" text-anchor="middle">判為不合規</text>
+  <rect class="fix" x="510" y="228" width="220" height="56" rx="8"/>
+  <text class="t" x="620" y="251" text-anchor="middle">自動加回 UDP 規則</text>
+  <text class="st" x="620" y="269" text-anchor="middle">authorize ingress</text>
+  <text class="st" x="820" y="260" text-anchor="middle">玩家又連得進</text>
+
+  <!-- E4 -->
+  <rect class="atk" x="30" y="306" width="180" height="56" rx="8"/>
+  <text class="t" x="120" y="329" text-anchor="middle">E4 刪備份</text>
+  <text class="st" x="120" y="347" text-anchor="middle">delete-object</text>
+  <rect class="det" x="258" y="306" width="204" height="56" rx="8"/>
+  <text class="t" x="360" y="329" text-anchor="middle">S3 事件</text>
+  <text class="st" x="360" y="347" text-anchor="middle">DeleteMarker 建立</text>
+  <rect class="fix" x="510" y="306" width="220" height="56" rx="8"/>
+  <text class="t" x="620" y="329" text-anchor="middle">Lambda 移除 Marker</text>
+  <text class="st" x="620" y="347" text-anchor="middle">舊版本救回</text>
+  <text class="st" x="820" y="338" text-anchor="middle">備份復活</text>
+
+  <!-- arrows per row -->
+  <path class="arw" d="M210,100 L256,100"/>
+  <path class="arw" d="M462,100 L508,100"/>
+  <path class="arw" d="M730,100 L788,100"/>
+  <path class="arw" d="M210,178 L256,178"/>
+  <path class="arw" d="M462,178 L508,178"/>
+  <path class="arw" d="M730,178 L788,178"/>
+  <path class="arw" d="M210,256 L256,256"/>
+  <path class="arw" d="M462,256 L508,256"/>
+  <path class="arw" d="M730,256 L788,256"/>
+  <path class="arw" d="M210,334 L256,334"/>
+  <path class="arw" d="M462,334 L508,334"/>
+  <path class="arw" d="M730,334 L788,334"/>
+
+  <rect x="258" y="384" width="472" height="34" rx="8" fill="#eef0ff" stroke="#3b3f9e" stroke-width="1.2"/>
+  <text class="t" x="494" y="406" text-anchor="middle">修復完成後 → 自動在 GitHub 開一張事故 Issue（含時間與證據）</text>
+</svg>
